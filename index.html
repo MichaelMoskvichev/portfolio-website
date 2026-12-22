@@ -5,11 +5,18 @@
 <link rel="preload" href="./assets/fonts/Manrope-VF-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/CormorantGaramond-VF-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./styles.css">
+<script>(function(){try{if(localStorage.getItem("site-lang")==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-wait")}}catch(e){}})();</script>
 <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
 <script>(function(){ if(window.emailjs) emailjs.init("B0YH0Jy1nrL6hCrRr"); })();</script>
 </head><body id="top">
 <header class="top"><div class="wrap"><nav class="nav" aria-label="Основная навигация">
- <a class="brand" href="#top">Михаил Москвичев</a>
+ <div class="nav-left">
+  <a class="brand" href="#top">Михаил Москвичев</a>
+  <div class="lang-switch" role="group" aria-label="Язык сайта">
+   <button type="button" data-set-lang="ru" aria-pressed="true" aria-label="Русский"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+   <button type="button" data-set-lang="en" aria-pressed="false" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+  </div>
+ </div>
  <button id="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
  <div id="menu" class="menu">
   <a href="#about">Обо мне</a><a href="#portfolio">Проекты</a><a href="#skills">Навыки</a><a href="#softskills">Soft Skills</a><a href="#contact">Контакты</a>
@@ -28,7 +35,7 @@
   <p class="lead">Создаю продукт от идеи до продакшена: продумываю архитектуру, пишу код, запускаю и выстраиваю процессы. 7 лет в iOS-разработке. Сейчас строю Cider Radar, Cirqle, Select Match и ReelUp.</p>
   <div class="cta-row"><a class="btn btn-primary" href="./Project-Portfolio-Collection.html">Смотреть проекты</a><a class="btn btn-ghost" href="https://t.me/mikhail_mos_27" target="_blank" rel="noopener">Написать в Telegram</a></div>
  </div>
- <div class="photo-frame"><img src="./photo1.jpg" alt="Михаил Москвичев" width="960" height="1280" fetchpriority="high"><p class="photo-cap"><b>7 лет</b> в iOS · 4 своих продукта</p></div>
+ <div class="photo-frame"><img src="./photo1.jpg" alt="Михаил Москвичев" width="960" height="1280" fetchpriority="high"></div>
 </div></section>
 </main>
 <section id="about" class="about"><div class="wrap">
@@ -45,7 +52,7 @@
     <div class="stat"><b>7</b><span>лет в iOS-разработке</span></div>
     <div class="stat"><b>4</b><span>собственных продукта в продакшене и MVP</span></div>
     <div class="stat"><b>10+</b><span>приложений в App Store</span></div>
-    <div class="stat"><b>~206 тыс.</b><span>строк кода в экосистеме Cider Radar</span></div>
+    <div class="stat"><b>50+</b><span>стран, где пользуются продуктами</span></div>
    </div>
    <div class="roles">
     <div class="role"><h3>CTO</h3><p>Выбираю стек, отвечаю за безопасность, релизы и стоимость инфраструктуры. Решаю, что строим сами, а что берём готовым.</p></div>
@@ -65,7 +72,7 @@
   <h3>Cider Radar</h3>
   <p class="meta">Основатель, CTO, архитектор экосистемы, ведущий iOS-разработчик, продакт-менеджер</p><p class="meta" style="color:var(--t2)">Международная платформа о сидре · iOS, Android, веб</p>
   <p class="desc">Cider Radar соединяет любителей сидра с производителями. На одной карте собраны сидроварни, бары, магазины, фестивали и эксперты-гиды. Пользователь сканирует этикетку, ставит оценку, пишет отзыв и заказывает напитки напрямую у производителя. Платформа запущена в ноябре 2024 года, компания зарегистрирована в Словении, пользователи из 50+ стран.</p>
-  <div class="kpis"><div><b>5 900+</b><span>напитков в каталоге Drink Cellar</span></div><div><b>2 329</b><span>профилей производителей</span></div><div><b>2 400+</b><span>точек на карте</span></div><div><b>149</b><span>экспертных статей в Cider Radar Answers</span></div><div><b>~206 тыс.</b><span>строк кода, 1 256 коммитов</span></div></div>
+  <div class="kpis"><div><b>5 900+</b><span>напитков в каталоге Drink Cellar</span></div><div><b>2 329</b><span>профилей производителей</span></div><div><b>2 400+</b><span>точек на карте</span></div><div><b>149</b><span>экспертных статей в Cider Radar Answers</span></div><div><b>50+</b><span>стран, где пользуются платформой</span></div></div>
   <ul class="platforms"><li><b>iOS</b>приложение на Swift</li><li><b>Android</b>приложение на Kotlin</li><li><b>Веб-приложение</b>app.ciderradar.com, Flutter Web</li><li><b>Сайт и каталог</b>ciderradar.com, Next.js 16, SEO/GEO</li></ul>
   <div class="cols"><div><ul class="done"><li>Спроектировал общую архитектуру данных и синхронизацию между iOS, Android и вебом на Firebase.</li><li>Сделал интерактивную карту, AI-сканирование этикеток и маршруты Trips с карточками для шаринга.</li><li>Запустил онлайн-магазин с прямым заказом у производителей: оплата через Stripe, проверка возраста 18+.</li></ul></div><div style="display:grid;gap:16px;align-content:start"><ul class="tags"><li>Swift</li><li>UIKit</li><li>SwiftUI</li><li>Kotlin</li><li>Flutter</li><li>Dart</li><li>Next.js</li><li>TypeScript</li><li>Python</li><li>Firebase</li><li>Stripe</li></ul><div class="links"><a href="https://ciderradar.com" target="_blank" rel="noopener">Сайт</a><a href="https://apps.apple.com/app/id6743755109" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.skibinskibin.ciderradar.android" target="_blank" rel="noopener">Google Play</a></div></div></div>
  </div></article>
@@ -73,7 +80,7 @@
  <div class="logo-box cirqle"><img src="./assets/logos/cirqle.svg" alt="Логотип Cirqle" width="110" height="34"></div><h3>Cirqle</h3><p class="meta">Основатель, CTO, архитектор, продакт-менеджер</p><p class="meta" style="color:var(--muted)">AI-сервис в Telegram · бот, Mini App, сайт</p>
  <p class="desc">Cirqle помогает специалистам, предпринимателям и студентам понять, какие задачи дают им энергию, а какие ведут к выгоранию. Пользователь проходит текстовое или голосовое AI-интервью по авторской методике (4 роли × 12 архетипов) и получает персональный PDF-отчёт. Дальше работает с цифровым коучем по целям и смотрит граф своих контактов из Telegram.</p><ul class="done"><li>Спроектировал продуктовую лестницу: бесплатное интервью, платный отчёт, коуч из 8 шагов по циклу PDCA, граф контактов. Отдельная ветка для студентов.</li><li>Построил AI-слой с контролем качества вопросов и выводов и с управлением расходами на модели.</li><li>Заложил приватность по 152-ФЗ: голос распознаётся локально (faster-whisper) и не уходит во внешние API, чувствительные поля в базе зашифрованы, сервер в РФ.</li></ul><ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>python-telegram-bot</li><li>SQLAlchemy</li><li>faster-whisper</li><li>LLM API</li></ul><div class="links"><a href="https://cirqle.ru" target="_blank" rel="noopener">cirqle.ru</a><a href="https://t.me/Cirqle_Bot" target="_blank" rel="noopener">Бот в Telegram</a></div></article><article class="card" data-category="product web telegram" data-tech="react typescript firebase llm" data-name="Select Match">
  <div class="logo-box"><div class="mono sm-temp" role="img" aria-label="Select Match, временный знак">SM</div></div><h3>Select Match</h3><p class="meta">CTO, архитектор, руководитель продукта</p><p class="meta" style="color:var(--muted)">Telegram Mini App и бот для делового нетворкинга</p>
- <p class="desc">Select Match знакомит фаундеров и инвесторов в закрытом сообществе. Пользователь заполняет профиль и пишет, что ему сейчас нужно. ИИ структурирует анкету, подбирает собеседников, объясняет, чем они полезны друг другу, и присылает персональные дайджесты в Telegram. Контакт открывается только при взаимном интересе, поэтому сервис ведёт к разговорам и встречам, а не к пролистыванию карточек.</p><ul class="done"><li>Сделал ИИ-матчинг под контролем: ответы модели проверяются схемой (Zod), при сбое подставляется шаблон, дайджест стоит около $0.001 за сообщение.</li><li>Защитил онбординг от сбоев внешнего ИИ: профиль сохраняется всегда, а модерация уходит в фоновую очередь повторов.</li><li>Подключил автопроверку ссылок через Google Web Risk и подписки Basic, Pro и Premium с оплатой через Robokassa.</li></ul><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Firebase Cloud Functions 2nd gen (13 функций)</li><li>Firestore</li><li>OpenRouter</li></ul><div class="links"><span class="pending">Ссылка появится после запуска бота</span></div></article><article class="card" data-category="product web telegram" data-tech="python fastapi react typescript docker llm" data-name="ReelUp">
+ <p class="desc">Select Match знакомит фаундеров и инвесторов в закрытом сообществе. Пользователь заполняет профиль и пишет, что ему сейчас нужно. ИИ структурирует анкету, подбирает собеседников, объясняет, чем они полезны друг другу, и присылает персональные дайджесты в Telegram. Контакт открывается только при взаимном интересе, поэтому сервис ведёт к разговорам и встречам, а не к пролистыванию карточек.</p><ul class="done"><li>Сделал ИИ-матчинг под контролем: ответы модели проверяются схемой (Zod), при сбое подставляется шаблон, дайджест стоит около $0.001 за сообщение.</li><li>Защитил онбординг от сбоев внешнего ИИ: профиль сохраняется всегда, а модерация уходит в фоновую очередь повторов.</li><li>Подключил автопроверку ссылок через Google Web Risk и подписки Basic, Pro и Premium с оплатой через Robokassa.</li></ul><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Firebase Cloud Functions 2nd gen (13 функций)</li><li>Firestore</li><li>OpenRouter</li></ul><div class="links"><a href="https://t.me/Founder_Select_Bot" target="_blank" rel="noopener">Бот в Telegram</a></div></article><article class="card" data-category="product web telegram" data-tech="python fastapi react typescript docker llm" data-name="ReelUp">
  <div class="logo-box reelup"><img src="./assets/logos/reelup.svg" alt="Логотип ReelUp" width="64" height="64"></div><h3>ReelUp</h3><p class="meta">CTO, архитектор, продакт-менеджер</p><p class="meta" style="color:var(--muted)">AI-монтаж вертикальных видео · Telegram-бот и Mini App</p>
  <p class="desc">ReelUp монтирует разговорные ролики для Reels, Shorts и TikTok (1080×1920). Пользователь загружает от 1 до 20 исходников и перебивки. Сервис расшифровывает речь с пословными таймкодами, вырезает паузы, предлагает 3 варианта хука и собирает монтаж с зумами на склейках. Субтитры и заголовки настраиваются в Mini App, готовый ролик приходит в чат.</p><ul class="done"><li>Разложил продукт на PRD и эпики и вывел его в рабочий production-MVP за неделю.</li><li>Спроектировал модульный AI-слой: модели и провайдеры меняются в конфиге, пайплайн переписывать не нужно.</li><li>Обошёл лимит Telegram в 50 МБ через Local Telegram Bot API Server, сделал чанковую загрузку и асинхронную очередь рендера.</li></ul><ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>ARQ</li><li>FFmpeg</li></ul><div class="links"><span class="pending">Закрытый тест, ссылка позже</span></div></article></div>
  <div class="center"><a class="btn btn-ghost" href="./Project-Portfolio-Collection.html">Смотреть все проекты →</a></div>
@@ -89,7 +96,7 @@
 </div></section>
 <section id="softskills"><div class="wrap">
  <p class="eyebrow">Soft Skills</p><h2 style="margin-bottom:48px">Как я работаю с людьми</h2>
- <div class="soft bars"><div class="bar-row"><div><span>Коммуникация</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div><div class="bar-row"><div><span>Ответственность</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div><div class="bar-row"><div><span>Самоорганизация</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div><div class="bar-row"><div><span>Решение задач</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>Стрессоустойчивость</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>Лидерство</span><span>70%</span></div><div class="bar"><i style="width:70%"></i></div></div><div class="bar-row"><div><span>Критическое мышление</span><span>75%</span></div><div class="bar"><i style="width:75%"></i></div></div><div class="bar-row"><div><span>Гибкость</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div><div class="bar-row"><div><span>Презентации и переговоры</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div></div>
+ <div class="soft bars"><div class="bar-row"><div><span>Коммуникация</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div><div class="bar-row"><div><span>Ответственность</span><span>98%</span></div><div class="bar"><i style="width:98%"></i></div></div><div class="bar-row"><div><span>Самоорганизация</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div></div><div class="bar-row"><div><span>Решение задач</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>Стрессоустойчивость</span><span>97%</span></div><div class="bar"><i style="width:97%"></i></div></div><div class="bar-row"><div><span>Лидерство</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div><div class="bar-row"><div><span>Критическое мышление</span><span>87%</span></div><div class="bar"><i style="width:87%"></i></div></div><div class="bar-row"><div><span>Гибкость</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div><div class="bar-row"><div><span>Презентации и переговоры</span><span>70%</span></div><div class="bar"><i style="width:70%"></i></div></div></div>
 </div></section>
 <section id="contact"><div class="wrap">
  <p class="eyebrow">Связаться</p><h2>Обсудим ваш продукт</h2>
@@ -122,6 +129,7 @@
 <div id="successModal" role="dialog" aria-modal="true" aria-labelledby="sm-title"><div>
  <h3 id="sm-title">Сообщение отправлено</h3><p>Спасибо, что написали. Отвечу в ближайшее время.</p>
  <button class="btn btn-primary" onclick="closeModal()">Закрыть</button></div></div>
+<script src="./i18n.js"></script>
 <script>
  document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
@@ -130,7 +138,7 @@
      document.getElementById('successModal').style.display = 'flex';
      document.getElementById('contactForm').reset();
    }, function(error) {
-     alert('Не удалось отправить сообщение. Попробуйте ещё раз.\n' + JSON.stringify(error));
+     alert((window.siteI18n?siteI18n.sendError(JSON.stringify(error)):'Не удалось отправить сообщение. Попробуйте ещё раз.\n' + JSON.stringify(error)));
    });
  });
  function closeModal() { document.getElementById('successModal').style.display = 'none'; }

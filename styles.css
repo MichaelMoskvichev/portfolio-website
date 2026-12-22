@@ -24,6 +24,12 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 header.top{position:sticky;top:0;z-index:50;background:rgba(14,36,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{font:500 26px/1 var(--serif);color:var(--paper)}
+.nav-left{display:flex;align-items:center;gap:48px;min-width:0}
+.lang-switch{display:flex;align-items:center;gap:8px}
+.lang-switch button{width:44px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--r-ui);background:transparent;cursor:pointer;overflow:hidden}
+.lang-switch button[aria-pressed="true"]{border-color:var(--brass)}
+.lang-switch svg{width:100%;height:100%;display:block}
+html.i18n-wait body{visibility:hidden}
 .menu{display:flex;align-items:center;gap:32px}
 .menu a{color:var(--t2);font-size:15px}.menu a:hover{color:var(--paper)}
 .mmlab-link{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line-brass);border-radius:var(--r-ui);font-size:13px;color:var(--brass)!important}
@@ -42,8 +48,6 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(14,36,28,.92);backdr
 .photo-frame img{width:100%;height:100%;object-fit:cover}
 .photo-frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 8px rgba(14,36,28,.35);pointer-events:none}
 .hero .photo-frame{aspect-ratio:4/5}.hero .photo-frame img{object-position:50% 20%}
-.photo-cap{position:absolute;left:16px;bottom:16px;z-index:1;background:rgba(14,36,28,.86);border:1px solid var(--line-brass);border-radius:var(--r-ui);padding:8px 12px;font-size:13px;color:var(--t2)}
-.photo-cap b{color:var(--paper);font-weight:600}
 /* about */
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .about .photo-frame{aspect-ratio:3/4;position:sticky;top:104px}.about .photo-frame img{object-position:50% 38%}
@@ -62,8 +66,12 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(14,36,28,.92);backdr
 .logo-box img{max-height:100%;width:auto}
 .logo-box.cirqle img{height:34px;min-height:28px}
 .logo-box.reelup img,.logo-box.ios img{height:64px}
+.logo-box.shot{height:220px;padding:8px;background:#050505}
+.logo-box.shot img{width:100%;height:100%;object-fit:contain}
+.logo-box.shot.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:220px}
 .mono{font:500 44px/1 var(--serif);color:var(--brass);letter-spacing:.02em;width:72px;height:72px;display:grid;place-items:center;border:1px solid var(--line-brass);border-radius:var(--r-card)}
 .mono.sm-temp{position:relative}.mono.sm-temp::after{content:"временный знак";position:absolute;top:calc(100% + 6px);white-space:nowrap;font:500 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang="en"] .mono.sm-temp::after{content:"temporary mark"}
 .card h3{font:500 32px/1.05 var(--serif);margin:0}
 .meta{font-size:13px;color:var(--brass);margin:0}
 .card p.desc{color:var(--t2);margin:0;font-size:15px}
@@ -149,6 +157,7 @@ select option{background:var(--s1)}
  #menu-toggle{display:block}
  .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--s2);border-bottom:1px solid var(--line-brass);padding:8px var(--pad) 16px;display:none}
  .menu.open{display:flex}.menu a{padding:14px 0;border-bottom:1px solid var(--line)}.menu .mmlab-link{margin-top:12px;justify-content:center;border-bottom:1px solid var(--line-brass)}
+ .nav-left{gap:24px}
  .hero-grid,.about-grid,.skills-grid,.contact-grid,.cols{grid-template-columns:1fr;gap:40px}
  .hero .photo-frame{max-width:420px;aspect-ratio:4/5}
  .about .photo-frame{position:static;max-width:420px}
@@ -156,7 +165,7 @@ select option{background:var(--s1)}
  .stats{grid-template-columns:1fr 1fr}.platforms{grid-template-columns:1fr 1fr}
  .dd{left:0;right:auto}
 }
-@media (max-width:600px){.collection,.grid3,.roles,.soft{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.card{padding:24px}.stat b{font-size:34px}.cta-row .btn{flex:1 1 100%}.dd{width:min(300px,calc(100vw - 32px))}}
+@media (max-width:600px){.collection,.grid3,.roles,.soft{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.card{padding:24px}.stat b{font-size:34px}.cta-row .btn{flex:1 1 100%}.dd{width:min(300px,calc(100vw - 32px))}.brand{font-size:20px}.nav-left{gap:16px}.logo-box.shot.pair{grid-template-columns:1fr;height:auto}.logo-box.shot.pair img{height:160px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* правки после осмотра рендера */
 h3.sub{margin:0 0 24px}

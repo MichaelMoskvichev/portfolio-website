@@ -1,0 +1,382 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "i18n.js",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L1",
+      "id": "users_mikhail_portfolio_website_i18n_js",
+      "community": 0,
+      "norm_label": "i18n.js"
+    },
+    {
+      "label": "readLang()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L159",
+      "id": "i18n_readlang",
+      "community": 0,
+      "norm_label": "readlang()"
+    },
+    {
+      "label": "saveLang()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L167",
+      "id": "i18n_savelang",
+      "community": 0,
+      "norm_label": "savelang()"
+    },
+    {
+      "label": "norm()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L171",
+      "id": "i18n_norm",
+      "community": 2,
+      "norm_label": "norm()"
+    },
+    {
+      "label": "translateValue()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L175",
+      "id": "i18n_translatevalue",
+      "community": 1,
+      "norm_label": "translatevalue()"
+    },
+    {
+      "label": "remember()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L182",
+      "id": "i18n_remember",
+      "community": 2,
+      "norm_label": "remember()"
+    },
+    {
+      "label": "applyText()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L187",
+      "id": "i18n_applytext",
+      "community": 2,
+      "norm_label": "applytext()"
+    },
+    {
+      "label": "applyAttr()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L214",
+      "id": "i18n_applyattr",
+      "community": 1,
+      "norm_label": "applyattr()"
+    },
+    {
+      "label": "applyAttrs()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L222",
+      "id": "i18n_applyattrs",
+      "community": 1,
+      "norm_label": "applyattrs()"
+    },
+    {
+      "label": "syncButtons()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L237",
+      "id": "i18n_syncbuttons",
+      "community": 0,
+      "norm_label": "syncbuttons()"
+    },
+    {
+      "label": "apply()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L243",
+      "id": "i18n_apply",
+      "community": 0,
+      "norm_label": "apply()"
+    },
+    {
+      "label": "setLang()",
+      "file_type": "code",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L253",
+      "id": "i18n_setlang",
+      "community": 0,
+      "norm_label": "setlang()"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_readlang",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_readlang",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_savelang",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_savelang",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L171",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_norm",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_norm",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L175",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_translatevalue",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_translatevalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_remember",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_remember",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_applytext",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_applytext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_applyattr",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_applyattr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_applyattrs",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_applyattrs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L237",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_syncbuttons",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_syncbuttons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L243",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_apply",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_apply",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_src": "users_mikhail_portfolio_website_i18n_js",
+      "_tgt": "i18n_setlang",
+      "source": "users_mikhail_portfolio_website_i18n_js",
+      "target": "i18n_setlang",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L254",
+      "weight": 1.0,
+      "_src": "i18n_setlang",
+      "_tgt": "i18n_savelang",
+      "source": "i18n_savelang",
+      "target": "i18n_setlang",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_src": "i18n_translatevalue",
+      "_tgt": "i18n_norm",
+      "source": "i18n_norm",
+      "target": "i18n_translatevalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L206",
+      "weight": 1.0,
+      "_src": "i18n_applytext",
+      "_tgt": "i18n_norm",
+      "source": "i18n_norm",
+      "target": "i18n_applytext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L219",
+      "weight": 1.0,
+      "_src": "i18n_applyattr",
+      "_tgt": "i18n_translatevalue",
+      "source": "i18n_translatevalue",
+      "target": "i18n_applyattr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_src": "i18n_applyattrs",
+      "_tgt": "i18n_translatevalue",
+      "source": "i18n_translatevalue",
+      "target": "i18n_applyattrs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_src": "i18n_applytext",
+      "_tgt": "i18n_remember",
+      "source": "i18n_remember",
+      "target": "i18n_applytext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L246",
+      "weight": 1.0,
+      "_src": "i18n_apply",
+      "_tgt": "i18n_applytext",
+      "source": "i18n_applytext",
+      "target": "i18n_apply",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "_src": "i18n_applyattrs",
+      "_tgt": "i18n_applyattr",
+      "source": "i18n_applyattr",
+      "target": "i18n_applyattrs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L247",
+      "weight": 1.0,
+      "_src": "i18n_apply",
+      "_tgt": "i18n_applyattrs",
+      "source": "i18n_applyattrs",
+      "target": "i18n_apply",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_src": "i18n_apply",
+      "_tgt": "i18n_syncbuttons",
+      "source": "i18n_syncbuttons",
+      "target": "i18n_apply",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/mikhail/portfolio-website/i18n.js",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_src": "i18n_setlang",
+      "_tgt": "i18n_apply",
+      "source": "i18n_apply",
+      "target": "i18n_setlang",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": []
+}
