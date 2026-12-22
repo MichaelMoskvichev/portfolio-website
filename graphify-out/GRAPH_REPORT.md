@@ -1,7 +1,7 @@
 # Graph Report - /Users/mikhail/portfolio-website  (2026-12-22)
 
 ## Corpus Check
-- 1 files · ~352,553 words
+- 1 files · ~248,388 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

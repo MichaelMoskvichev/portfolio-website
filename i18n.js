@@ -18,7 +18,8 @@
     "Михаил Москвичев.": "Mikhail Moskvichev.",
     "CTO, архитектор": "CTO, architect",
     "и продакт-менеджер цифровых продуктов": "and product manager of digital products",
-    "Создаю продукт от идеи до продакшена: продумываю архитектуру, пишу код, запускаю и выстраиваю процессы. 7 лет в iOS-разработке. Сейчас строю Cider Radar, Cirqle, Select Match и ReelUp.": "I build a product from idea to production: architecture, code, launch and process. 7 years in iOS development. Currently building Cider Radar, Cirqle, Select Match and ReelUp.",
+    "Создаю и запускаю IT-продукты с нуля как CTO и архитектор: беру на себя продуктовое ТЗ, архитектуру, разработку и релиз — с системностью студии, но напрямую с практиком-фаундером, без менеджерской прослойки и слива бюджета.": "I create and launch IT products from scratch as a CTO and architect: I take on the product brief, architecture, development and release — with the discipline of a studio, working directly with a hands-on founder, without a management layer or wasted budget.",
+    "Больше не доступны в App Store": "No longer available on the App Store",
     "Смотреть проекты": "View projects",
     "Написать в Telegram": "Message on Telegram",
     "Михаил Москвичев за столом в кафе": "Mikhail Moskvichev at a cafe table",
@@ -236,7 +237,9 @@
 
   function syncButtons(next) {
     document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === next ? "true" : "false");
+      const on = btn.getAttribute("data-set-lang") === next;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("is-active", on);
     });
   }
 
