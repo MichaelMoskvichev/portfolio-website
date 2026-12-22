@@ -1,679 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moskvichev Mikhail - Projects</title>
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
-<style>
-:where([class^="ri-"])::before { content: "\f3c2"; }
-.project-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
-.filter-chip { transition: all 0.2s ease; }
-.filter-chip.active { background-color: #3176FF; color: white; }
-</style>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все проекты — Михаил Москвичев</title><meta name="description" content="Cider Radar, Cirqle, Select Match, ReelUp и 9 iOS-приложений."><meta name="theme-color" content="#0E241C">
+<link rel="icon" href="./assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/Manrope-VF-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/CormorantGaramond-VF-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css"></head><body id="top"><header class="top"><div class="wrap"><nav class="nav" aria-label="Основная навигация">
+ <a class="brand" href="./index.html#top">Михаил Москвичев</a>
+ <button id="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
+ <div id="menu" class="menu">
+  <a href="./index.html#about">Обо мне</a><a href="./index.html#portfolio">Проекты</a><a href="./index.html#skills">Навыки</a><a href="./index.html#softskills">Soft Skills</a><a href="./index.html#contact">Контакты</a>
+  <a class="mmlab-link" href="https://mm-lab-amber.vercel.app" target="_blank" rel="noopener"><img src="./assets/logos/mm-lab-mark-dark.svg" alt="" width="18" height="18">MM Lab</a>
+ </div></nav></div></header>
 <script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        primary: '#3176FF',
-        secondary: '#5856D6'
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        DEFAULT: '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        '2xl': '24px',
-        '3xl': '32px',
-        'full': '9999px',
-        'button': '8px'
-      }
-    }
-  }
-}
+ const toggle=document.getElementById("menu-toggle"),menu=document.getElementById("menu");
+ toggle.addEventListener("click",()=>{const o=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",o)});
+ menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
 </script>
-</head>
-<body class="bg-white min-h-screen text-gray-800">
-<header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
-  <div class="container mx-auto px-6 py-4">
-    <nav class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold text-gray-800">Moskvichev Mikhail</h1>
-      <div class="flex items-center space-x-8">
-        <a href="index.html#about" data-readdy="true" class="text-gray-600 hover:text-primary">About</a>
-        <a href="index.html#portfolio" data-readdy="true" class="text-primary font-medium">Portfolio</a>
-        <a href="index.html#skills" data-readdy="true" class="text-gray-600 hover:text-primary">Skills</a>
-        <a href="index.html#contact" data-readdy="true" class="text-gray-600 hover:text-primary">Contact</a>
-      </div>
-    </nav>
+<main><section style="border-top:0;padding-top:48px"><div class="wrap">
+ <a class="back" href="./index.html">← На главную</a>
+ <h1 style="font-size:clamp(40px,5vw,64px);margin-top:16px">Все проекты</h1>
+ <p class="sec-intro">Четыре своих продукта и девять iOS-приложений. С 2019 года пишу iOS-приложения на Swift: документы, здоровье, финансы, утилиты. Каждое прошёл сам, от архитектуры до публикации и встроенных покупок.</p>
+ <div class="toolbar">
+  <div class="chips" role="group" aria-label="Категория"><button class="chip" data-cat="all" aria-pressed="true">Все<span class="num" data-count="all"></span></button><button class="chip" data-cat="product" aria-pressed="false">Флагманские продукты<span class="num" data-count="product"></span></button><button class="chip" data-cat="ios" aria-pressed="false">iOS-приложения<span class="num" data-count="ios"></span></button><button class="chip" data-cat="web" aria-pressed="false">Web / Backend / AI<span class="num" data-count="web"></span></button><button class="chip" data-cat="telegram" aria-pressed="false">Telegram<span class="num" data-count="telegram"></span></button></div>
+  <div class="tools">
+   <button class="chip" id="techButton" aria-expanded="false" aria-controls="techFilterDropdown">Технологии<span class="num" id="techCount"></span></button>
+   <label for="sortSelect" style="position:absolute;left:-9999px">Сортировка</label>
+   <select id="sortSelect"><option value="default">Сначала флагманы</option><option value="az">По названию, А–Я</option></select>
+   <div id="techFilterDropdown" class="dd" role="dialog" aria-label="Фильтр по технологиям">
+    <h3>Технологии</h3><div class="opts"><label><input type="checkbox" id="tech-swift" value="swift">Swift</label><label><input type="checkbox" id="tech-swiftui" value="swiftui">SwiftUI</label><label><input type="checkbox" id="tech-uikit" value="uikit">UIKit</label><label><input type="checkbox" id="tech-firebase" value="firebase">Firebase</label><label><input type="checkbox" id="tech-realm" value="realm">Realm</label><label><input type="checkbox" id="tech-storekit" value="storekit">StoreKit</label><label><input type="checkbox" id="tech-mapkit" value="mapkit">MapKit</label><label><input type="checkbox" id="tech-pdfkit" value="pdfkit">PDFKit</label><label><input type="checkbox" id="tech-visionkit" value="visionkit">VisionKit</label><label><input type="checkbox" id="tech-python" value="python">Python</label><label><input type="checkbox" id="tech-fastapi" value="fastapi">FastAPI</label><label><input type="checkbox" id="tech-react" value="react">React</label><label><input type="checkbox" id="tech-typescript" value="typescript">TypeScript</label><label><input type="checkbox" id="tech-nextjs" value="nextjs">Next.js</label><label><input type="checkbox" id="tech-flutter" value="flutter">Flutter</label><label><input type="checkbox" id="tech-docker" value="docker">Docker</label><label><input type="checkbox" id="tech-llm" value="llm">AI/LLM</label></div>
+    <div class="row"><button class="btn btn-ghost" id="techClear">Сбросить</button><button class="btn btn-primary" id="techApply">Применить</button></div>
+   </div>
   </div>
-</header>
-
-<main class="pt-24">
-  <section class="container mx-auto px-6 py-6">
-    <div class="flex items-center justify-between mb-8">
-      <div class="flex items-center">
-        <a href="index.html" data-readdy="true" class="flex items-center text-gray-600 hover:text-primary mr-4">
-          <i class="ri-arrow-left-line mr-2"></i>
-          <span>Back to Portfolio</span>
-        </a>
-        <h2 class="text-3xl font-bold text-gray-900">All Projects</h2>
-      </div>
-      </div>
-    </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden">
-        <img src="ciderradar.png" alt="Edit PDF" class="w-full h-48 object-cover rounded-lg mb-4">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Cider Radar</h3>
-          <p class="text-gray-600 mb-4">The first and only app dedicated to the world of cider
-            A global platform for cider lovers and cider makers,
-            where cider is more than a drink — it’s a culture and a lifestyle.
-            - Discover unique ciders and local cideries
-            - Connect with a worldwide cider community
-            - Share reviews, ratings, and experiences
-            - Join the global cider movement
-            If you love cider, this app is for you.</p>
-          
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">MapKit</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">IQKeyboardManager</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Anchorage</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">MobileCoreServices</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">VisionKit</span>
-            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">SwiftyJSON</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">Firebase</span>
-            <span class="px-3 py-1 bg-purple-50 text-purple-900 rounded-full text-sm">SharedLogicSDK</span>
-            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">TesseractOCRiOS</span>
-            <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Alamofire</span>
-            <span class="px-3 py-1 bg-green-50 text-green-900 rounded-full text-sm">OCR</span>
-            <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">Realm</span>
-            <span class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">MessageUI</span>
-            <span class="px-3 py-1 bg-blue-200 text-blue-900 rounded-full text-sm">WebKit</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">GPUImage</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">CryptoSwift</span>
-          </div>
-    
-          <a href="https://apps.apple.com/ru/app/cider-radar/id6743755109" target="_blank" class="text-primary hover:text-primary/80 flex items-center">
-            <span>View in App Store</span>
-            <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-            
-      <!-- Project 1 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden">
-        <img src="pdfeditor.png" alt="Edit PDF" class="w-full h-48 object-cover rounded-lg mb-4">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Edit PDF, Read PDF, Sign PDF</h3>
-    <p class="text-gray-600 mb-4">A user-friendly PDF editor and reader designed for seamless document management, annotation, and reading on iPhone and iPad.</p>
-    
-    <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-      <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">UIKit</span>
-      <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">PDFKit</span>
-      <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-      <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">IQKeyboardManager</span>
-      <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-      <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Anchorage</span>
-      <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">MobileCoreServices</span>
-      <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">VisionKit</span>
-      <span class="px-3 py-1 bg-purple-50 text-purple-900 rounded-full text-sm">SwiftEntryKit</span>
-      <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Lottie</span>
-      <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Alamofire</span>
-      <span class="px-3 py-1 bg-green-50 text-green-900 rounded-full text-sm">OCR</span>
-      <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">Realm</span>
-      <span class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">MessageUI</span>
-      <span class="px-3 py-1 bg-blue-200 text-blue-900 rounded-full text-sm">WebKit</span>
-      <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-    </div>
-    
-    <a href="https://apps.apple.com/us/app/pdf-document-editor-read-book/id6504371765" target="_blank" class="text-primary hover:text-primary/80 flex items-center">
-      <span>View in App Store</span>
-      <i class="ri-arrow-right-line ml-2"></i>
-    </a>
-        </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden">
-        <img src="mypreg.png" alt="My Pregnancy Life: Prenatal" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">My Pregnancy Life: Prenatal</h3>
-          <p class="text-gray-600 mb-4">My Pregnancy Life is your essential guide and assistant through every stage of your pregnancy.
-            Track your journey, understand your baby's growth, and discover essential tips, articles, and goods curated just for you. Get vital information, articles and videos about your pregnancy and your baby's growth week by week.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-          <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-          <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">UIKit</span>
-          <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Contentful</span>
-          <span class="px-3 py-1 bg-blue-200 text-blue-900 rounded-full text-sm">WebKit</span>
-          <span class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">GoogleMobileAds</span>
-          <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">Realm</span>
-          <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-          <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Anchorage</span>
-          <span class="px-3 py-1 bg-purple-50 text-purple-900 rounded-full text-sm">SwiftFortuneWheel</span>
-          <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">Amplitude</span>
-          <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">AVKit</span>
-          </div>
-          <a href="https://apps.apple.com/app/id6670175020" class="text-primary hover:text-primary/80 flex items-center">
-          <span>View in App Store</span>
-          <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-        </div>
-
-      <!-- Project 3 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden">
-        <img src="bcard.png" alt="BusinessCard" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Business Card</h3>
-          <p class="text-gray-600 mb-4">The Digital Business Card Scanner and Reader is the app to exchange and manage business your business cards and contacts on iPhone and iPad. Business card designs are effortlessly created with just a few simple taps on your device. Never worry about running out of business cards again. The app eliminates the need for creating and printing high-quality cards. What's more, the cards you create can be sent in digital formats, making it easier for your contacts to access them.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Firebase</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-green-100 text-yellow-800 rounded-full text-sm">IQKeyboardManager</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">SnapKit</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">VisionKit</span>
-            <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">Realm</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-          </div>
-          <a href="https://apps.apple.com/app/id6446372111" class="text-primary hover:text-primary/80 flex items-center whitespace-nowrap">
-            <span>View in App Store</span>
-            <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,arkit,scenekit" data-category="entertainment,education">
-        <img src="milT.png" alt="MileageTracker" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Mileage Tracker Expert</h3>
-          <p class="text-gray-600 mb-4">Mileage Tracker Expert, the ultimate app for tracking mileage and expenses. Simplify expense reimbursement and maximize your tax deductions effortlessly.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">MapKit</span>
-            <span class="px-3 py-1 bg-blue-200 text-blue-900 rounded-full text-sm">Firebase</span>
-            <span class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">Realm</span>
-            <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">Storyboard</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Amplitude</span>
-            <span class="px-3 py-1 bg-purple-50 text-purple-900 rounded-full text-sm">Charts</span>
-          </div>
-          <a href="https://apps.apple.com/ru/app/mileage-tracker-expert/id6473814642" class="text-primary hover:text-primary/80 flex items-center whitespace-nowrap">
-            <span>View in App Store</span>
-            <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Project 5 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,mapkit,coredata" data-category="travel,lifestyle">
-        <img src="pf.png" alt="PencilFinder" class="w-90 h-48 object-cover mx-auto">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Pencil Finder</h3>
-          <p class="text-gray-600 mb-4">Find My Lost Pencil via Bluetooth. Find Headphones, Watches and Lost Devices with the Device Finder app. Device Tracker. Pencil Finder.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Lottie</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Anchorage</span>
-            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">CoreBluetooth</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">AVFoundation</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 6 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,uikit,coreml" data-category="photography,lifestyle">
-        <img src="tvR.png" alt="TVRemote" class="w-150 h-48 object-cover mx-auto">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">TV Remote Control</h3>
-          <p class="text-gray-600 mb-4">Universal TV Remote Control for connecting to your Smart TV. Compatible with all Smart TV models & TV Boxes TV. Multiple channels, advanced controls.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">swiftui</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">ReachabilitySwift</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Anchorage</span>
-            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Starscream</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">google-cast-sdk</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">Google-Mobile-Ads-SDK</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Amplitude</span>
-          </div>
-          <a href="https://apps.apple.com/app/6596728313" class="text-primary hover:text-primary/80 flex items-center whitespace-nowrap">
-            <span>View in App Store</span>
-            <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Project 7 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,swiftui,combine" data-category="finance,business">
-        <img src="qs.png" alt="Quit Smoking" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Quit Smoking</h3>
-          <p class="text-gray-600 mb-4">Transform your life with our Quit Smoking Vaping and Drinking app! Get a sober habit without cravings. Stop your addiction to cigarettes, e-cigarettes, alcohol, tobacco, weed or vapes.
-            Monitor health, track progress, and unlock rewards. Your guide to a stress-free, smoke-free life starts here!
-            React your goals.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Lottie</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">SnapKit</span>
-            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">CalendarKit</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">Realm</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">Amplitude</span>
-            
-          </div>
-          <a href="https://apps.apple.com/us/app/id6476659722" class="text-primary hover:text-primary/80 flex items-center whitespace-nowrap">
-            <span>View in App Store</span>
-            <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Project 8 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,uikit,avfoundation" data-category="entertainment,music">
-        <img src="budget.png" alt="BudgetTracker" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Budget Planner</h3>
-          <p class="text-gray-600 mb-4">Track and manage your expenses and income with the Expense Budget: Money Manager app. Add repeating transactions and custom categories. Use the unlimited Bills Organizer.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">AVFoundation</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Lottie</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Anchorage</span>
-            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">DGCharts</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">Realm</span>
-          </div>
-          <a href="https://apps.apple.com/app/id6505103992" class="text-primary hover:text-primary/80 flex items-center whitespace-nowrap">
-            <span>View in App Store</span>
-            <i class="ri-arrow-right-line ml-2"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Project 9 -->
-      <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,spritekit,gamekit" data-category="entertainment,games">
-        <img src="pdfC.png" alt="Converter" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">PDF Converter</h3>
-          <p class="text-gray-600 mb-4">application in which you can convert pdf to any format. And also, if desired, use it for minor editing of pdf files. The formats of conversion files are varied and can be converted to any of them.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">AVFoundation</span>
-            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Alamofire</span>
-            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">SnapKit</span>
-            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Zip</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">API</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">ZLImageEditor</span>
-          </div>
-        </div>
-      </div>
-    
-
-    <!-- Project 10 -->
-    <div class="bg-white rounded-lg shadow-sm project-card overflow-hidden" data-tech="swift,spritekit,gamekit" data-category="entertainment,games">
-      <img src="scan.png" alt="PDF Scanner" class="w-full h-48 object-cover">
-      <div class="p-6">
-        <h3 class="text-xl font-bold text-gray-900 mb-2">PDF Scanner</h3>
-        <p class="text-gray-600 mb-4">Scan App - PDF Scanner is your ultimate solution to scan documents, receipts, invoices, notes, and photos into PDF files. Edit, crop, rotate, sign, your documents and pictures. Easily use the draw, add text and filters features in the Photo Scanner & Doc Scanner and seamlessly transform your device into a high-performance scanner, delivering top-notch quality and unmatched convenience.</p>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-          <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">UIKit</span>
-          <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">AVFoundation</span>
-          <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-          <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Alamofire</span>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-          <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">SnapKit</span>
-          <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Zip</span>
-          <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">API</span>
-          <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">ZLImageEditor</span>
-      </div>
-        <a href="https://apps.apple.com/app/id6475809245" class="text-primary hover:text-primary/80 flex items-center whitespace-nowrap">
-          <span>View in App Store</span>
-          <i class="ri-arrow-right-line ml-2"></i>
-        </a>
-      </div>
-    </div>
- 
-
-    <div id="techFilterDropdown" class="fixed inset-0 bg-black/20 hidden items-center justify-center z-50">
-      <div class="bg-white p-8 rounded-lg max-w-md shadow-lg w-full mx-4">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-xl font-bold text-gray-800">Filter by Technology</h3>
-          <button onclick="closeTechFilter()" class="text-gray-500 hover:text-gray-700">
-            <i class="ri-close-line text-2xl"></i>
-          </button>
-        </div>
-        <div class="space-y-3">
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-swift" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="swift">
-            <label for="tech-swift" class="ml-2 text-gray-700">Swift</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-swiftui" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="swiftui">
-            <label for="tech-swiftui" class="ml-2 text-gray-700">SwiftUI</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-uikit" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="uikit">
-            <label for="tech-uikit" class="ml-2 text-gray-700">UIKit</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-arkit" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="arkit">
-            <label for="tech-arkit" class="ml-2 text-gray-700">ARKit</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-coreml" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="coreml">
-            <label for="tech-coreml" class="ml-2 text-gray-700">CoreML</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-healthkit" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="healthkit">
-            <label for="tech-healthkit" class="ml-2 text-gray-700">HealthKit</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="tech-firebase" class="tech-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="firebase">
-            <label for="tech-firebase" class="ml-2 text-gray-700">Firebase</label>
-          </div>
-        </div>
-        <div class="mt-8 flex justify-end space-x-4">
-          <button onclick="clearTechFilters()" class="px-4 py-2 border border-gray-300 rounded !rounded-button text-gray-700 hover:bg-gray-50 whitespace-nowrap">Clear All</button>
-          <button onclick="applyTechFilters()" class="px-4 py-2 bg-primary text-white rounded !rounded-button hover:bg-primary/90 whitespace-nowrap">Apply Filters</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="categoryFilterDropdown" class="fixed inset-0 bg-black/20 hidden items-center justify-center z-50">
-      <div class="bg-white p-8 rounded-lg max-w-md shadow-lg w-full mx-4">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-xl font-bold text-gray-800">Filter by Category</h3>
-          <button onclick="closeCategoryFilter()" class="text-gray-500 hover:text-gray-700">
-            <i class="ri-close-line text-2xl"></i>
-          </button>
-        </div>
-        <div class="space-y-3">
-          <div class="flex items-center">
-            <input type="checkbox" id="category-fitness" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="fitness">
-            <label for="category-fitness" class="ml-2 text-gray-700">Fitness</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="category-health" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="health">
-            <label for="category-health" class="ml-2 text-gray-700">Health</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="category-productivity" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="productivity">
-            <label for="category-productivity" class="ml-2 text-gray-700">Productivity</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="category-entertainment" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="entertainment">
-            <label for="category-entertainment" class="ml-2 text-gray-700">Entertainment</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="category-finance" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="finance">
-            <label for="category-finance" class="ml-2 text-gray-700">Finance</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="category-travel" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="travel">
-            <label for="category-travel" class="ml-2 text-gray-700">Travel</label>
-          </div>
-          <div class="flex items-center">
-            <input type="checkbox" id="category-education" class="category-checkbox w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" value="education">
-            <label for="category-education" class="ml-2 text-gray-700">Education</label>
-          </div>
-        </div>
-        <div class="mt-8 flex justify-end space-x-4">
-          <button onclick="clearCategoryFilters()" class="px-4 py-2 border border-gray-300 rounded !rounded-button text-gray-700 hover:bg-gray-50 whitespace-nowrap">Clear All</button>
-          <button onclick="applyCategoryFilters()" class="px-4 py-2 bg-primary text-white rounded !rounded-button hover:bg-primary/90 whitespace-nowrap">Apply Filters</button>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="bg-white text-gray-600 py-8 border-t border-gray-100 mt-12">
-  <div class="container mx-auto px-6 text-center">
-    <p>&copy; 2025 Moskvichev Mikhail. All rights reserved.</p>
-  </div>
-</footer>
+ </div>
+ <p class="count" id="resultCount" aria-live="polite"></p>
+ <div class="collection" id="projectGrid">
+ <article class="card flag" data-category="product web ios" data-tech="swift swiftui uikit firebase python typescript nextjs flutter" data-name="Cider Radar">
+ <div class="logo-box"><img src="./assets/logos/cider-radar.svg" alt="Логотип Cider Radar" width="180" height="180"></div>
+ <div style="display:grid;gap:16px;min-width:0">
+  <p class="eyebrow" style="margin:0">Флагманский продукт</p>
+  <h3>Cider Radar</h3>
+  <p class="meta">Основатель, CTO, архитектор экосистемы, ведущий iOS-разработчик, продакт-менеджер</p><p class="meta" style="color:var(--t2)">Международная платформа о сидре · iOS, Android, веб</p>
+  <p class="desc">Cider Radar соединяет любителей сидра с производителями. На одной карте собраны сидроварни, бары, магазины, фестивали и эксперты-гиды. Пользователь сканирует этикетку, ставит оценку, пишет отзыв и заказывает напитки напрямую у производителя. Платформа запущена в ноябре 2024 года, компания зарегистрирована в Словении, пользователи из 50+ стран.</p>
+  <div class="kpis"><div><b>5 900+</b><span>напитков в каталоге Drink Cellar</span></div><div><b>2 329</b><span>профилей производителей</span></div><div><b>2 400+</b><span>точек на карте</span></div><div><b>149</b><span>экспертных статей в Cider Radar Answers</span></div><div><b>~206 тыс.</b><span>строк кода, 1 256 коммитов</span></div></div>
+  <ul class="platforms"><li><b>iOS</b>приложение на Swift</li><li><b>Android</b>приложение на Kotlin</li><li><b>Веб-приложение</b>app.ciderradar.com, Flutter Web</li><li><b>Сайт и каталог</b>ciderradar.com, Next.js 16, SEO/GEO</li></ul>
+  <div class="cols"><div><ul class="done"><li>Спроектировал общую архитектуру данных и синхронизацию между iOS, Android и вебом на Firebase.</li><li>Сделал интерактивную карту, AI-сканирование этикеток и маршруты Trips с карточками для шаринга.</li><li>Запустил онлайн-магазин с прямым заказом у производителей: оплата через Stripe, проверка возраста 18+.</li><li>Заложил offline-first: локальный кэш и меньше обращений к Firestore и Cloud Functions по мере роста базы.</li><li>Настроил Universal Links и согласие на cookies по GDPR (Consent Mode v2).</li></ul></div><div style="display:grid;gap:16px;align-content:start"><ul class="tags"><li>Swift</li><li>UIKit</li><li>SwiftUI</li><li>Kotlin</li><li>Flutter</li><li>Dart</li><li>Next.js</li><li>TypeScript</li><li>Python</li><li>Firebase</li><li>Stripe</li></ul><div class="links"><a href="https://ciderradar.com" target="_blank" rel="noopener">Сайт</a><a href="https://apps.apple.com/app/id6743755109" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.skibinskibin.ciderradar.android" target="_blank" rel="noopener">Google Play</a></div></div></div>
+ </div></article><article class="card" data-category="product web telegram" data-tech="python fastapi llm" data-name="Cirqle">
+ <div class="logo-box cirqle"><img src="./assets/logos/cirqle.svg" alt="Логотип Cirqle" width="110" height="34"></div><h3>Cirqle</h3><p class="meta">Основатель, CTO, архитектор, продакт-менеджер</p><p class="meta" style="color:var(--muted)">AI-сервис в Telegram · бот, Mini App, сайт</p>
+ <p class="desc">Cirqle помогает специалистам, предпринимателям и студентам понять, какие задачи дают им энергию, а какие ведут к выгоранию. Пользователь проходит текстовое или голосовое AI-интервью по авторской методике (4 роли × 12 архетипов) и получает персональный PDF-отчёт. Дальше работает с цифровым коучем по целям и смотрит граф своих контактов из Telegram.</p><ul class="done"><li>Спроектировал продуктовую лестницу: бесплатное интервью, платный отчёт, коуч из 8 шагов по циклу PDCA, граф контактов. Отдельная ветка для студентов.</li><li>Построил AI-слой с контролем качества вопросов и выводов и с управлением расходами на модели.</li><li>Заложил приватность по 152-ФЗ: голос распознаётся локально (faster-whisper) и не уходит во внешние API, чувствительные поля в базе зашифрованы, сервер в РФ.</li><li>Настроил reverse-proxy для Telegram API, автодеплой через GitHub Actions, биллинг и реферальные ссылки.</li></ul><ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>python-telegram-bot</li><li>SQLAlchemy</li><li>faster-whisper</li><li>LLM API</li><li>Playwright</li><li>D3.js</li><li>nginx</li><li>GitHub Actions</li></ul><div class="links"><a href="https://cirqle.ru" target="_blank" rel="noopener">cirqle.ru</a><a href="https://t.me/Cirqle_Bot" target="_blank" rel="noopener">Бот в Telegram</a></div></article><article class="card" data-category="product web telegram" data-tech="react typescript firebase llm" data-name="Select Match">
+ <div class="logo-box"><div class="mono sm-temp" role="img" aria-label="Select Match, временный знак">SM</div></div><h3>Select Match</h3><p class="meta">CTO, архитектор, руководитель продукта</p><p class="meta" style="color:var(--muted)">Telegram Mini App и бот для делового нетворкинга</p>
+ <p class="desc">Select Match знакомит фаундеров и инвесторов в закрытом сообществе. Пользователь заполняет профиль и пишет, что ему сейчас нужно. ИИ структурирует анкету, подбирает собеседников, объясняет, чем они полезны друг другу, и присылает персональные дайджесты в Telegram. Контакт открывается только при взаимном интересе, поэтому сервис ведёт к разговорам и встречам, а не к пролистыванию карточек.</p><ul class="done"><li>Сделал ИИ-матчинг под контролем: ответы модели проверяются схемой (Zod), при сбое подставляется шаблон, дайджест стоит около $0.001 за сообщение.</li><li>Защитил онбординг от сбоев внешнего ИИ: профиль сохраняется всегда, а модерация уходит в фоновую очередь повторов.</li><li>Подключил автопроверку ссылок через Google Web Risk и подписки Basic, Pro и Premium с оплатой через Robokassa.</li><li>Вынес тексты и флаги в Firebase Remote Config, чтобы менять их без выкладки кода.</li></ul><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Firebase Cloud Functions 2nd gen (13 функций)</li><li>Firestore</li><li>OpenRouter</li><li>Robokassa</li><li>Google Web Risk</li><li>Playwright</li><li>Vitest (1 000+ автотестов)</li></ul><div class="links"><span class="pending">Ссылка появится после запуска бота</span></div></article><article class="card" data-category="product web telegram" data-tech="python fastapi react typescript docker llm" data-name="ReelUp">
+ <div class="logo-box reelup"><img src="./assets/logos/reelup.svg" alt="Логотип ReelUp" width="64" height="64"></div><h3>ReelUp</h3><p class="meta">CTO, архитектор, продакт-менеджер</p><p class="meta" style="color:var(--muted)">AI-монтаж вертикальных видео · Telegram-бот и Mini App</p>
+ <p class="desc">ReelUp монтирует разговорные ролики для Reels, Shorts и TikTok (1080×1920). Пользователь загружает от 1 до 20 исходников и перебивки. Сервис расшифровывает речь с пословными таймкодами, вырезает паузы, предлагает 3 варианта хука и собирает монтаж с зумами на склейках. Субтитры и заголовки настраиваются в Mini App, готовый ролик приходит в чат.</p><ul class="done"><li>Разложил продукт на PRD и эпики и вывел его в рабочий production-MVP за неделю.</li><li>Спроектировал модульный AI-слой: модели и провайдеры меняются в конфиге, пайплайн переписывать не нужно.</li><li>Обошёл лимит Telegram в 50 МБ через Local Telegram Bot API Server, сделал чанковую загрузку и асинхронную очередь рендера.</li><li>Добавил автоматическую проверку каждого ролика: разрешение, звук, синхронизация, отсутствие чёрных кадров.</li></ul><ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>ARQ</li><li>FFmpeg</li><li>PySceneDetect</li><li>OpenCV</li><li>React 19</li><li>TypeScript</li><li>Docker Compose</li></ul><div class="links"><span class="pending">Закрытый тест, ссылка позже</span></div></article><article class="card" data-category="ios docs" data-tech="pdfkit realm storekit swift uikit visionkit" data-name="Edit PDF, Read PDF, Sign PDF">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">PDF</div></div><h3>Edit PDF, Read PDF, Sign PDF</h3><p class="meta">iOS · Документы</p>
+ <p class="desc">Редактор и читалка PDF для iPhone и iPad: заметки, подпись, распознавание текста (OCR).</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>PDFKit</li><li>VisionKit</li><li>Realm</li><li>StoreKit</li><li>Apphud</li><li>Lottie</li></ul><div class="links"><a href="https://apps.apple.com/us/app/pdf-document-editor-read-book/id6504371765" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios health" data-tech="realm storekit swift uikit" data-name="My Pregnancy Life: Prenatal">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">MP</div></div><h3>My Pregnancy Life: Prenatal</h3><p class="meta">iOS · Здоровье</p>
+ <p class="desc">Помощник на время беременности: как растёт малыш по неделям, статьи, видео и советы.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>Contentful</li><li>WebKit</li><li>Realm</li><li>StoreKit</li><li>Apphud</li><li>Amplitude</li><li>AVKit</li></ul><div class="links"><a href="https://apps.apple.com/app/id6670175020" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios productivity" data-tech="firebase realm storekit swift uikit visionkit" data-name="Business Card">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">BC</div></div><h3>Business Card</h3><p class="meta">iOS · Продуктивность</p>
+ <p class="desc">Создание, сканирование и обмен цифровыми визитками на iPhone и iPad, без печати.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>Firebase</li><li>VisionKit</li><li>Realm</li><li>SnapKit</li><li>StoreKit</li><li>Apphud</li></ul><div class="links"><a href="https://apps.apple.com/app/id6446372111" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios finance" data-tech="firebase mapkit realm storekit swift uikit" data-name="Mileage Tracker Expert">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">MT</div></div><h3>Mileage Tracker Expert</h3><p class="meta">iOS · Финансы</p>
+ <p class="desc">Учёт пробега и расходов для компенсаций и налоговых вычетов.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>MapKit</li><li>Firebase</li><li>Realm</li><li>Charts</li><li>StoreKit</li><li>Apphud</li><li>Amplitude</li></ul><div class="links"><a href="https://apps.apple.com/ru/app/mileage-tracker-expert/id6473814642" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios utility" data-tech="storekit swift uikit" data-name="Pencil Finder">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">PF</div></div><h3>Pencil Finder</h3><p class="meta">iOS · Утилита</p>
+ <p class="desc">Поиск потерянного Apple Pencil, наушников и часов по Bluetooth.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>CoreBluetooth</li><li>AVFoundation</li><li>Lottie</li><li>StoreKit</li><li>Apphud</li></ul><div class="links"><span class="pending">Ссылка уточняется</span></div></article><article class="card" data-category="ios utility" data-tech="storekit swiftui uikit" data-name="TV Remote Control">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">TV</div></div><h3>TV Remote Control</h3><p class="meta">iOS · Утилита</p>
+ <p class="desc">Универсальный пульт для Smart TV и ТВ-приставок с управлением каналами.</p><ul class="tags"><li>SwiftUI</li><li>UIKit</li><li>Starscream</li><li>Google Cast SDK</li><li>StoreKit</li><li>Apphud</li><li>Amplitude</li></ul><div class="links"><a href="https://apps.apple.com/app/6596728313" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios health" data-tech="realm storekit swift uikit" data-name="Quit Smoking">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">QS</div></div><h3>Quit Smoking</h3><p class="meta">iOS · Здоровье</p>
+ <p class="desc">Помогает бросить курить, вейпить и пить: трекинг прогресса, состояние здоровья, награды.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>CalendarKit</li><li>Realm</li><li>SnapKit</li><li>Lottie</li><li>StoreKit</li><li>Apphud</li><li>Amplitude</li></ul><div class="links"><a href="https://apps.apple.com/us/app/id6476659722" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios finance" data-tech="realm storekit swift uikit" data-name="Budget Planner">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">BP</div></div><h3>Budget Planner</h3><p class="meta">iOS · Финансы</p>
+ <p class="desc">Учёт расходов и доходов, повторяющиеся платежи и свои категории.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>DGCharts</li><li>Realm</li><li>Lottie</li><li>StoreKit</li><li>Apphud</li></ul><div class="links"><a href="https://apps.apple.com/app/id6505103992" target="_blank" rel="noopener">App Store</a></div></article><article class="card" data-category="ios docs" data-tech="storekit swift uikit" data-name="PDF Converter и PDF Scanner">
+ <div class="logo-box ios"><div class="ios-ic" aria-hidden="true">PS</div></div><h3>PDF Converter и PDF Scanner</h3><p class="meta">iOS · Документы</p>
+ <p class="desc">Конвертация PDF в другие форматы и сканирование документов, чеков и фото в PDF с обрезкой, поворотом, подписью и фильтрами.</p><ul class="tags"><li>Swift</li><li>UIKit</li><li>AVFoundation</li><li>Alamofire</li><li>ZLImageEditor</li><li>Zip</li><li>StoreKit</li><li>Apphud</li></ul><div class="links"><a href="https://apps.apple.com/app/id6475809245" target="_blank" rel="noopener">App Store</a></div></article>
+ <p class="empty" id="emptyState" hidden>По этим фильтрам проектов нет. <button class="chip" id="resetAll" style="margin-left:8px">Сбросить фильтры</button></p>
+ </div>
+</div></section></main>
+<footer><div class="wrap"><p style="margin:0">© 2026 Михаил Москвичев</p>
+ <a href="https://mm-lab-amber.vercel.app" target="_blank" rel="noopener" class="mmlab-link"><img src="./assets/logos/mm-lab-mark-dark.svg" alt="" width="18" height="18">Оценить свой проект в MM Lab</a></div></footer>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const header = document.querySelector('header');
-  
-  document.addEventListener('scroll', function() {
-    if (window.scrollY > 0) {
-      header.classList.add('shadow-sm');
-    } else {
-      header.classList.remove('shadow-sm');
-    }
-  });
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-  // Sort dropdown functionality
-  const sortButton = document.getElementById('sortButton');
-  const sortDropdown = document.getElementById('sortDropdown');
-  const sortText = document.getElementById('sortText');
-  
-  sortButton.addEventListener('click', function() {
-    sortDropdown.classList.toggle('hidden');
-  });
-  
-  document.querySelectorAll('#sortDropdown a').forEach(item => {
-    item.addEventListener('click', function(e) {
-      e.preventDefault();
-      sortText.textContent = this.textContent;
-      sortDropdown.classList.add('hidden');
-      sortProjects(this.getAttribute('data-value'));
-    });
-  });
-  
-  // Close dropdown when clicking outside
-  document.addEventListener('click', function(e) {
-    if (!sortButton.contains(e.target) && !sortDropdown.contains(e.target)) {
-      sortDropdown.classList.add('hidden');
-    }
-  });
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-  // Technology filter modal
-  const techFilterBtn = document.getElementById('techFilterBtn');
-  const techFilterDropdown = document.getElementById('techFilterDropdown');
-  
-  techFilterBtn.addEventListener('click', function() {
-    techFilterDropdown.style.display = 'flex';
-  });
-  
-  // Category filter modal
-  const categoryFilterBtn = document.getElementById('categoryFilterBtn');
-  const categoryFilterDropdown = document.getElementById('categoryFilterDropdown');
-  
-  categoryFilterBtn.addEventListener('click', function() {
-    categoryFilterDropdown.style.display = 'flex';
-  });
-});
-
-// Filter functions
-let activeFilters = {
-  tech: [],
-  category: []
-};
-
-function closeTechFilter() {
-  document.getElementById('techFilterDropdown').style.display = 'none';
-}
-
-function closeCategoryFilter() {
-  document.getElementById('categoryFilterDropdown').style.display = 'none';
-}
-
-function clearTechFilters() {
-  document.querySelectorAll('.tech-checkbox').forEach(checkbox => {
-    checkbox.checked = false;
-  });
-}
-
-function clearCategoryFilters() {
-  document.querySelectorAll('.category-checkbox').forEach(checkbox => {
-    checkbox.checked = false;
-  });
-}
-
-function applyTechFilters() {
-  activeFilters.tech = [];
-  document.querySelectorAll('.tech-checkbox:checked').forEach(checkbox => {
-    activeFilters.tech.push(checkbox.value);
-  });
-  updateActiveFiltersDisplay();
-  filterProjects();
-  closeTechFilter();
-}
-
-function applyCategoryFilters() {
-  activeFilters.category = [];
-  document.querySelectorAll('.category-checkbox:checked').forEach(checkbox => {
-    activeFilters.category.push(checkbox.value);
-  });
-  updateActiveFiltersDisplay();
-  filterProjects();
-  closeCategoryFilter();
-}
-
-function updateActiveFiltersDisplay() {
-  const activeFiltersContainer = document.getElementById('activeFilters');
-  activeFiltersContainer.innerHTML = '';
-  
-  activeFilters.tech.forEach(tech => {
-    const chip = document.createElement('div');
-    chip.className = 'filter-chip px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm flex items-center';
-    chip.innerHTML = `
-      <span>${tech.charAt(0).toUpperCase() + tech.slice(1)}</span>
-      <button class="ml-2" data-type="tech" data-value="${tech}">
-        <i class="ri-close-line"></i>
-      </button>
-    `;
-    activeFiltersContainer.appendChild(chip);
-  });
-  
-  activeFilters.category.forEach(category => {
-    const chip = document.createElement('div');
-    chip.className = 'filter-chip px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm flex items-center';
-    chip.innerHTML = `
-      <span>${category.charAt(0).toUpperCase() + category.slice(1)}</span>
-      <button class="ml-2" data-type="category" data-value="${category}">
-        <i class="ri-close-line"></i>
-      </button>
-    `;
-    activeFiltersContainer.appendChild(chip);
-  });
-  
-  // Add event listeners to remove buttons
-  document.querySelectorAll('.filter-chip button').forEach(button => {
-    button.addEventListener('click', function() {
-      const type = this.getAttribute('data-type');
-      const value = this.getAttribute('data-value');
-      
-      activeFilters[type] = activeFilters[type].filter(item => item !== value);
-      
-      // Uncheck the corresponding checkbox
-      if (type === 'tech') {
-        document.getElementById(`tech-${value}`).checked = false;
-      } else if (type === 'category') {
-        document.getElementById(`category-${value}`).checked = false;
-      }
-      
-      updateActiveFiltersDisplay();
-      filterProjects();
-    });
-  });
-}
-
-function filterProjects() {
-  const projectCards = document.querySelectorAll('.project-card');
-  
-  projectCards.forEach(card => {
-    const techTags = card.getAttribute('data-tech').split(',');
-    const categoryTags = card.getAttribute('data-category').split(',');
-    
-    let showCard = true;
-    
-    // Filter by tech if tech filters are active
-    if (activeFilters.tech.length > 0) {
-      const hasTech = activeFilters.tech.some(tech => techTags.includes(tech));
-      if (!hasTech) showCard = false;
-    }
-    
-    // Filter by category if category filters are active
-    if (activeFilters.category.length > 0) {
-      const hasCategory = activeFilters.category.some(category => categoryTags.includes(category));
-      if (!hasCategory) showCard = false;
-    }
-    
-    card.style.display = showCard ? 'block' : 'none';
-  });
-}
-
-function sortProjects(sortType) {
-  const projectsContainer = document.querySelector('.grid');
-  const projectCards = Array.from(document.querySelectorAll('.project-card'));
-  
-  switch(sortType) {
-    case 'latest':
-      // For demo purposes, we'll just keep the original order
-      break;
-    case 'popular':
-      // Sort by featured status first
-      projectCards.sort((a, b) => {
-        const aFeatured = a.querySelector('.absolute') !== null;
-        const bFeatured = b.querySelector('.absolute') !== null;
-        return bFeatured - aFeatured;
-      });
-      break;
-    case 'name':
-      // Sort alphabetically by title
-      projectCards.sort((a, b) => {
-        const aTitle = a.querySelector('h3').textContent;
-        const bTitle = b.querySelector('h3').textContent;
-        return aTitle.localeCompare(bTitle);
-      });
-      break;
-  }
-  
-  // Remove all cards from container
-  projectCards.forEach(card => card.remove());
-  
-  // Add sorted cards back to container
-  projectCards.forEach(card => projectsContainer.appendChild(card));
-}
-</script>
-</body>
-</html>
+(function(){
+ const grid=document.getElementById('projectGrid'),cards=[...grid.querySelectorAll('.card')],order=cards.slice();
+ let cat='all',tech=new Set();
+ const chips=document.querySelectorAll('.chip[data-cat]'),dd=document.getElementById('techFilterDropdown'),tb=document.getElementById('techButton');
+ const has=(el,attr,v)=>(el.dataset[attr]||'').split(' ').includes(v);
+ function apply(){
+  let n=0;
+  cards.forEach(c=>{const ok=(cat==='all'||has(c,'category',cat))&&[...tech].every(t=>has(c,'tech',t));c.hidden=!ok;if(ok)n++;});
+  document.getElementById('emptyState').hidden=n>0;
+  document.getElementById('resultCount').textContent='Показано проектов: '+n+' из '+cards.length;
+  document.getElementById('techCount').textContent=tech.size?String(tech.size):'';
+ }
+ chips.forEach(b=>{b.querySelector('.num').textContent=b.dataset.cat==='all'?cards.length:cards.filter(c=>has(c,'category',b.dataset.cat)).length;
+  b.addEventListener('click',()=>{cat=b.dataset.cat;chips.forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});});
+ tb.addEventListener('click',()=>{const o=dd.classList.toggle('open');tb.setAttribute('aria-expanded',o);});
+ document.getElementById('techApply').addEventListener('click',()=>{tech=new Set([...dd.querySelectorAll('input:checked')].map(i=>i.value));dd.classList.remove('open');tb.setAttribute('aria-expanded','false');apply();});
+ function clearTech(){dd.querySelectorAll('input').forEach(i=>i.checked=false);tech.clear();}
+ document.getElementById('techClear').addEventListener('click',()=>{clearTech();apply();});
+ document.getElementById('resetAll').addEventListener('click',()=>{clearTech();cat='all';chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat==='all'));apply();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');tb.setAttribute('aria-expanded','false');}});
+ document.getElementById('sortSelect').addEventListener('change',e=>{
+  const list=e.target.value==='az'?order.slice().sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'ru')):order;
+  const empty=document.getElementById('emptyState');list.forEach(c=>grid.insertBefore(c,empty));
+  cards.forEach(c=>c.classList.toggle('flag-sorted',e.target.value==='az'));});
+ apply();
+})();
+</script></body></html>

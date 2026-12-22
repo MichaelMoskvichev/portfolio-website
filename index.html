@@ -1,725 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moskvichev Mikhail - iOS Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
-  <style>
-    :where([class^="ri-"])::before { content: "\f3c2"; }
-    .skill-bar { transition: width 0.3s ease-in-out; }
-    .project-card { transition: transform 0.3s ease; }
-    .project-card:hover { transform: translateY(-5px); }
-  </style>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#007AFF',
-            secondary: '#5856D6'
-          },
-          borderRadius: {
-            'none': '0px',
-            'sm': '4px',
-            DEFAULT: '8px',
-            'md': '12px',
-            'lg': '16px',
-            'xl': '20px',
-            '2xl': '24px',
-            '3xl': '32px',
-            'full': '9999px',
-            'button': '8px'
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-  <script>
-    (function() {
-      emailjs.init("B0YH0Jy1nrL6hCrRr");
-    })();
-  </script>
-</head>
-<body class="bg-white min-h-screen text-gray-800 pt-20">
-  <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
-    <div class="container mx-auto px-6 py-4">
-      <nav class="flex items-center justify-between">
-        <h1 class="text-xl sm:text-2xl font-bold text-gray-800">Moskvichev Mikhail</h1>
-        <!-- Mobile menu button -->
-        <button id="menu-toggle" class="sm:hidden text-2xl text-gray-700 focus:outline-none">
-          <i class="ri-menu-line"></i>
-        </button>
-        <!-- Navigation links -->
-        <div id="menu" class="hidden sm:flex flex-col sm:flex-row sm:items-center sm:space-x-8 absolute sm:static top-16 left-0 w-full sm:w-auto bg-white sm:bg-transparent shadow-md sm:shadow-none rounded-b-md sm:rounded-none z-40 px-6 py-4 sm:py-0">
-          <a href="#about" class="block py-2 sm:py-0 text-gray-600 hover:text-primary">About</a>
-          <a href="#portfolio" class="block py-2 sm:py-0 text-gray-600 hover:text-primary">Portfolio</a>
-          <a href="#skills" class="block py-2 sm:py-0 text-gray-600 hover:text-primary">Skills</a>
-          <a href="#contact" class="block py-2 sm:py-0 text-gray-600 hover:text-primary">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <script>
-    const toggle = document.getElementById("menu-toggle");
-    const menu = document.getElementById("menu");
-
-    toggle.addEventListener("click", () => {
-      menu.classList.toggle("hidden");
-    });
-  </script>
-
-<main class="pt-20">
-  <section class="container mx-auto px-6 py-0">
-    <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
-      <!-- Text Block -->
-      <div class="w-full lg:w-1/2 text-center lg:text-left">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
-          Building Elegant iOS Apps That Users Love
-        </h2>
-        <p class="text-base sm:text-lg lg:text-xl text-gray-600 mb-8">
-          iOS Developer with 6 years of experience building innovative and user-centric mobile applications. Focused on delivering beautiful, performant, and scalable mobile apps with a strong UI and UX foundation.
-        </p>
-        <a href="Project-Portfolio-Collection.html" data-readdy="true">
-          <button class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-primary/90 cursor-pointer">
-            View My Work
-          </button>
-        </a>
-      </div>
-
-      <!-- Image Block -->
-      <div class="w-full lg:w-1/2 flex justify-center lg:justify-end mt-0 lg:mt-0">
-        <img src="photo1.jpg" alt="Michael Moskvichev"
-          class="w-48 h-58 sm:w-60 sm:h-70 lg:w-80 lg:h-90 rounded-full object-cover shadow-xl">
-      </div>
-    </div>
-  </section>
-</main>
-
-<section id="about" class="bg-gray-50 py-10">
-  <div class="container mx-auto px-6">
-    <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center lg:text-left">About Me</h2>
-    
-    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-12">
-      <!-- Image -->
-      <div class="w-full lg:w-1/3">
-        <img src="photo2.jpg" alt="About Moskvichev Mikhail"
-             class="w-full h-64 sm:h-96 lg:h-[500px] object-cover rounded-lg shadow-lg">
-      </div>
-
-      <!-- Text -->
-      <div class="w-full lg:w-2/3">
-        <div class="space-y-6 text-justify">
-          <p class="text-lg text-gray-600 leading-relaxed">
-            My name is Mikhail, and I’m an iOS developer with six years experience. I began learning programming through online courses on Udemy, but most of my growth came from hands-on practice and working on real-world tasks.
-          </p>
-          <p class="text-lg text-gray-600 leading-relaxed">
-            I enjoy the full development cycle — from the initial idea to a production-ready app. I prefer implementing all solutions independently, from architecture to custom animations. I have a special passion for crafting unique user interfaces that feel intuitive, smooth, and visually appealing.
-          </p>
-          <p class="text-lg text-gray-600 leading-relaxed">
-            I'm detail-oriented and value clean, readable code. I thrive both in team environments and in leadership roles. My colleagues often describe me as calm, respectful, and focused on delivering high-quality results.
-          </p>
-          <p class="text-lg text-gray-600 leading-relaxed">
-            Outside of development, I enjoy working out, going for walks, playing video games, and building model ships and cars — a hobby that teaches patience and precision.
-          </p>
-
-          <!-- Stats Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-              <div class="text-3xl font-bold text-primary mb-2">6</div>
-              <div class="text-gray-600">Years of Experience</div>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-              <div class="text-3xl font-bold text-primary mb-2">10+</div>
-              <div class="text-gray-600">Favorite Technologies</div>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-              <div class="text-3xl font-bold text-primary mb-2">∞</div>
-              <div class="text-gray-600">Ideas & Energy</div>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-              <div class="text-3xl font-bold text-primary mb-2">10+</div>
-              <div class="text-gray-600">Projects</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="portfolio" class="bg-gray-50 py-20">
-<div class="container mx-auto px-6">
-<h2 class="text-3xl font-bold text-gray-900 mb-12">My Projects</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-  <div class="bg-white p-6 rounded-lg shadow-sm project-card">
-    <img src="ciderradar.png" alt="Edit PDF" class="w-full h-48 object-cover rounded-lg mb-4">
-    <h3 class="text-xl font-bold text-gray-900 mb-2">Cider Radar</h3>
-    <p class="text-gray-600 mb-4">The first and only app dedicated to the world of cider
-      A global platform for cider lovers and cider makers,
-      where cider is more than a drink — it’s a culture and a lifestyle.
-      - Discover unique ciders and local cideries
-      - Connect with a worldwide cider community
-      - Share reviews, ratings, and experiences
-      - Join the global cider movement
-      If you love cider, this app is for you.</p>
-    
-    <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-      <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">UIKit</span>
-      <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">MapKit</span>
-      <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">IQKeyboardManager</span>
-      <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Anchorage</span>
-      <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">MobileCoreServices</span>
-      <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">VisionKit</span>
-      <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">SwiftyJSON</span>
-      <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">Firebase</span>
-      <span class="px-3 py-1 bg-purple-50 text-purple-900 rounded-full text-sm">SharedLogicSDK</span>
-      <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">TesseractOCRiOS</span>
-      <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Alamofire</span>
-      <span class="px-3 py-1 bg-green-50 text-green-900 rounded-full text-sm">OCR</span>
-      <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">Realm</span>
-      <span class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">MessageUI</span>
-      <span class="px-3 py-1 bg-blue-200 text-blue-900 rounded-full text-sm">WebKit</span>
-      <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-      <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">GPUImage</span>
-      <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">CryptoSwift</span>
-    </div>
-    
-    <a href="https://apps.apple.com/ru/app/cider-radar/id6743755109" target="_blank" class="text-primary hover:text-primary/80 flex items-center">
-      <span>View in App Store</span>
-      <i class="ri-arrow-right-line ml-2"></i>
-    </a>
-  </div>
-  
-<div class="bg-white p-6 rounded-lg shadow-sm project-card">
-  <img src="pdfeditor.png" alt="Edit PDF" class="w-full h-48 object-cover rounded-lg mb-4">
-  <h3 class="text-xl font-bold text-gray-900 mb-2">Edit PDF, Read PDF, Sign PDF</h3>
-<p class="text-gray-600 mb-4">A user-friendly PDF editor and reader designed for seamless document management, annotation, and reading on iPhone and iPad.</p>
-  <div class="flex flex-wrap gap-2 mb-4">
-    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Swift</span>
-    <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">UIKit</span>
-    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">PDFKit</span>
-    <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">ApphudSDK</span>
-    <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">IQKeyboardManager</span>
-    <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">StoreKit</span>
-    <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Anchorage</span>
-    <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">MobileCoreServices</span>
-    <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">VisionKit</span>
-    <span class="px-3 py-1 bg-purple-50 text-purple-900 rounded-full text-sm">SwiftEntryKit</span>
-    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Lottie</span>
-    <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Alamofire</span>
-    <span class="px-3 py-1 bg-green-50 text-green-900 rounded-full text-sm">OCR</span>
-    <span class="px-3 py-1 bg-pink-50 text-pink-900 rounded-full text-sm">Realm</span>
-    <span class="px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">MessageUI</span>
-    <span class="px-3 py-1 bg-blue-200 text-blue-900 rounded-full text-sm">WebKit</span>
-    <span class="px-3 py-1 bg-blue-50 text-blue-900 rounded-full text-sm">MVC</span>
-  </div>
-<a href="https://apps.apple.com/app/id6670175020" class="text-primary hover:text-primary/80 flex items-center">
-<span>View in App Store</span>
-<i class="ri-arrow-right-line ml-2"></i>
-</a>
-</div>
-</div>
-<div class="text-center mt-12">
-<a href="Project-Portfolio-Collection.html" data-readdy="true">
-<button class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-primary/90 cursor-pointer">View All Projects</button>
-</a>
-</div>
-</div>
-</section>
-<section id="skills" class="bg-white py-20">
-<div class="container mx-auto px-6">
-<h2 class="text-3xl font-bold text-gray-900 mb-12">Technical Skills</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
-<div>
-<h3 class="text-xl font-bold text-gray-900 mb-6">Development</h3>
-<div class="space-y-4">
-<div>
-<div class="flex justify-between mb-2">
-<span class="text-gray-700">Swift</span>
-<span class="text-gray-500">95%</span>
-</div>
-<div class="h-2 bg-gray-200 rounded-full">
-<div class="h-2 bg-primary rounded-full skill-bar" style="width: 95%"></div>
-</div>
-</div>
-<div>
-<div class="flex justify-between mb-2">
-<span class="text-gray-700">UIKit</span>
-<span class="text-gray-500">90%</span>
-</div>
-<div class="h-2 bg-gray-200 rounded-full">
-<div class="h-2 bg-primary rounded-full skill-bar" style="width: 90%"></div>
-</div>
-</div>
-<div>
-<div class="flex justify-between mb-2">
-<span class="text-gray-700">Realm</span>
-<span class="text-gray-500">80%</span>
-</div>
-<div class="h-2 bg-gray-200 rounded-full">
-<div class="h-2 bg-primary rounded-full skill-bar" style="width: 80%"></div>
-</div>
-</div>
-<div>
-<div class="flex justify-between mb-2">
-<span class="text-gray-700">MapKit</span>
-<span class="text-gray-500">85%</span>
-</div>
-<div class="h-2 bg-gray-200 rounded-full">
-<div class="h-2 bg-primary rounded-full skill-bar" style="width: 75%"></div>
-</div>
-</div>
-<div>
-  <div class="flex justify-between mb-2">
-  <span class="text-gray-700">Firebase</span>
-  <span class="text-gray-500">85%</span>
-  </div>
-  <div class="h-2 bg-gray-200 rounded-full">
-  <div class="h-2 bg-primary rounded-full skill-bar" style="width: 65%"></div>
-  </div>
-  </div>
-<div class="flex justify-between mb-2">
-    <span class="text-gray-700">SwiftUI</span>
-    <span class="text-gray-500">50%</span>
-    </div>
-    <div class="h-2 bg-gray-200 rounded-full">
-    <div class="h-2 bg-primary rounded-full skill-bar" style="width: 50%"></div>
-    </div>
-    </div>
-    <div>
-</div>
-</div>
-<div>
-  <h3 class="text-xl font-bold text-gray-900 mb-6">Tools & Technologies</h3>
-  <!-- Контейнер со скроллом -->
-  <div class="overflow-x-auto">
-    <!-- Flex контейнер для страниц -->
-    <div class="flex space-x-4 min-w-[900px]">
-      <!-- Каждая страница 3x3 -->
-      <div class="grid grid-cols-3 gap-8 min-w-[500px]">
-        <!-- вставь сюда первые 9 элементов -->
-        <!-- пример одного блока -->
-        <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-          <i class="ri-xcode-line text-4xl text-primary mb-2"></i>
-          <span class="text-gray-700">Xcode</span>
-          </div>
-          <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-          <i class="ri-git-branch-line text-4xl text-primary mb-2"></i>
-          <span class="text-gray-700">Git</span>
-          </div>
-          <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-          <i class="ri-database-2-line text-4xl text-primary mb-2"></i>
-          <span class="text-gray-700">CoreData</span>
-          </div>
-            <!-- Swift -->
-            <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-              <i class="ri-code-line text-4xl text-primary mb-2"></i>
-              <span class="text-gray-700">Swift</span>
-            </div>
-            
-            <!-- iOS -->
-            <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-              <i class="ri-apple-line text-4xl text-primary mb-2"></i>
-              <span class="text-gray-700">iOS</span>
-            </div>
-                
-            <!-- UIKit -->
-            <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-              <i class="ri-braces-line text-4xl text-primary mb-2"></i>
-              <span class="text-gray-700">UIKit</span>
-            </div>
-          
-            <!-- JSON -->
-            <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-              <i class="ri-file-code-line text-4xl text-primary mb-2"></i>
-              <span class="text-gray-700">JSON</span>
-            </div>
-            
-            <!-- UI -->
-            <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-              <i class="ri-article-line text-4xl text-primary mb-2"></i>
-              <span class="text-gray-700">UI</span>
-            </div>
-            
-            <!-- SnapKit -->
-            <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-              <i class="ri-layout-2-line text-4xl text-primary mb-2"></i>
-              <span class="text-gray-700">SnapKit</span>
-            </div>
-      </div>
-
-      <!-- Вторая страница -->
-      <div class="grid grid-cols-3 gap-8 min-w-[500px]">
-        <!-- Anchorage -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-align-justify text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Anchorage</span>
-  </div>
-  
-  <!-- StoreKit -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-currency-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">StoreKit</span>
-  </div>
-  
-  <!-- AVFoundation -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-video-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">AVFoundation</span>
-  </div>
-  
-  <!-- AVAudioPlayer -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-headphone-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">AVAudioPlayer</span>
-  </div>
-  
-  <!-- StackOverflow -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-question-answer-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">StackOverflow</span>
-  </div>
-  
-  <!-- PDFKit -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-file-pdf-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">PDFKit</span>
-  </div>
-  
-  <!-- Localization -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-translate text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Localization</span>
-  </div>
-  
-  <!-- Instructions -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-file-list-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Instructions</span>
-  </div>
-  
-  <!-- Charts -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-bar-chart-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Charts</span>
-  </div>
-  
-      </div>
-
-      <!-- Третья страница (и т.д. если нужно) -->
-      <div class="grid grid-cols-3 gap-8 min-w-[500px]">
-        <!-- Firebase -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-fire-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Firebase</span>
-  </div>
-  
-  <!-- Amplitude -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-bar-chart-box-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Amplitude</span>
-  </div>
-  
-  <!-- MVC -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-architecture-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">MVC</span>
-  </div>
-  
-  <!-- Networking/API -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-plug-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Networking/API</span>
-  </div>
-  
-  <!-- MapKit -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-map-pin-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">MapKit</span>
-  </div>
-  
-  <!-- Realm -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-database-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Realm</span>
-  </div>
-  
-  <!-- CoreLocation -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-map-pin-2-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">CoreLocation</span>
-  </div>
-  
-  <!-- Apphud -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-apps-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">Apphud</span>
-  </div>
-  
-  <!-- GoogleAds -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
-    <i class="ri-advertisement-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">GoogleAds</span>
-  </div>
-      </div>
-
-    <!-- Третья страница (и т.д. если нужно) -->
-    <div class="grid grid-cols-3 gap-y-0 gap-x-8 min-w-[500px]">
- 
-  <!-- GoogleAnalytics -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg w-[150px] h-[105px]">
-    <i class="ri-bar-chart-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">GoogleAnalytics</span>
-  </div>
-  
-  <!-- AppsFlyer -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-l w-[150px] h-[105px]">
-    <i class="ri-bar-chart-2-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">AppsFlyer</span>
-  </div>
-  
-  <!-- CocoaPods -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg w-[150px] h-[105px]">
-    <i class="ri-package-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">CocoaPods</span>
-  </div>
-  
-  <!-- ML -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg w-[150px] h-[105px]">
-    <i class="ri-brain-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">ML</span>
-  </div>
-    
-  <!-- ARKit -->
-  <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg w-[150px] h-[105px]">
-    <i class="ri-ar-line text-4xl text-primary mb-2"></i>
-    <span class="text-gray-700">ARKit</span>
-  </div>
-    </div>
-  </div>
-  <!-- Swipe Indicator (visible only on small screens) -->
-  <div class="mt-4 flex justify-center sm:hidden">
-    <div class="flex items-center space-x-1 text-gray-500 text-sm animate-bounce">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
-           viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-      </svg>
-      <span>Swipe</span>
-    </div>
-  </div>
-</div> 
-</div>
-</div>
-<div>
-  <section id="softskills" class="bg-white py-20">
-    <div class="container mx-auto px-2">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12">Soft Skills</h2>
-      <div class="space-y-4">
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Communication</span>
-            <span class="text-gray-500">95%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 95%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Responsibility</span>
-            <span class="text-gray-500">95%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 95%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Self-Organization</span>
-            <span class="text-gray-500">90%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 90%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Problem Solving</span>
-            <span class="text-gray-500">85%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 85%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Stress Tolerance</span>
-            <span class="text-gray-500">85%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 85%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Leadership Potential</span>
-            <span class="text-gray-500">70%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 70%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Critical Thinking</span>
-            <span class="text-gray-500">75%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 75%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Adaptability</span>
-            <span class="text-gray-500">80%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 80%"></div>
-          </div>
-        </div>
-  
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-700">Presentation & Negotiation</span>
-            <span class="text-gray-500">90%</span>
-          </div>
-          <div class="h-2 bg-gray-200 rounded-full">
-            <div class="h-2 bg-primary rounded-full skill-bar" style="width: 90%"></div>
-          </div>
-        </div>
-  
-      </div>
-    </div>
-  </section>
-  
-  <section id="contact" class="bg-gray-50 py-20">
-    <div class="container mx-auto px-6">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12">Get in Touch</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div>
-          <form id="contactForm" class="space-y-6">
-            <div>
-              <label class="block text-gray-700 mb-2" for="name">Name</label>
-              <input type="text" id="name" name="user_name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary bg-white text-gray-800" required>
-            </div>
-            <div>
-              <label class="block text-gray-700 mb-2" for="email">Email</label>
-              <input type="email" id="email" name="user_email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary" required>
-            </div>
-            <div>
-              <label class="block text-gray-700 mb-2" for="message">Message</label>
-              <textarea id="message" rows="4" name="message" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary" required></textarea>
-            </div>
-            <button type="submit" class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-primary/90 cursor-pointer">Send Message</button>
-          </form>
-        </div>
-        <div class="flex flex-col justify-center">
-          <div class="space-y-6">
-            <!-- Phone -->
-          <div class="flex items-center">
-            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
-              <i class="ri-phone-line text-xl text-primary"></i>
-            </div>
-            <div>
-              <h3 class="text-gray-900 font-bold">Phone</h3>
-              <p class="text-gray-600">+7 911 025 76 19</p>
-            </div>
-          </div>
-            <div class="flex items-center">
-              <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
-                <i class="ri-mail-line text-xl text-primary"></i>
-              </div>
-              <div>
-                <h3 class="text-gray-900 font-bold">Email</h3>
-                <p class="text-gray-600">moskvichevm27@gmail.com</p>
-              </div>
-            </div>
-            <div class="flex items-center">
-              <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
-                <i class="ri-map-pin-line text-xl text-primary"></i>
-              </div>
-              <div>
-                <h3 class="text-gray-900 font-bold">Location</h3>
-                <p class="text-gray-600">All over the world</p>
-              </div>
-            </div>
-            <div class="flex space-x-4 mt-8">
-              <a href="https://github.com/MichaelMoskvichev" class="w-12 h-12 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full">
-                <i class="ri-github-line text-xl text-gray-700"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/mikhail-moskvichev-70016a353" class="w-12 h-12 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full">
-                <i class="ri-linkedin-line text-xl text-gray-700"></i>
-              </a>
-              <a href="https://t.me/mikhail_mos_27" class="w-12 h-12 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full">
-                <i class="ri-telegram-line text-xl text-gray-700"></i>
-              </a>
-              <a href="https://wa.me/79110257619" class="w-12 h-12 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full">
-                <i class="ri-whatsapp-line text-xl text-gray-700"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-</main>
-<footer class="bg-white text-gray-600 py-8 border-t border-gray-100">
-<div class="container mx-auto px-6 text-center">
-<p>&copy; 2025 Moskvichev Mikhail. All rights reserved.</p>
-</div>
-</footer>
-<div id="successModal" class="fixed inset-0 bg-black/20 hidden items-center justify-center">
-<div class="bg-white p-8 rounded-lg max-w-md shadow-lg">
-<h3 class="text-xl font-bold text-gray-800 mb-4">Message Sent!</h3>
-<p class="text-gray-600 mb-6">Thank you for reaching out. I'll get back to you soon.</p>
-<button onclick="closeModal()" class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-primary/90 cursor-pointer">Close</button>
-</div>
-</div>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Михаил Москвичев — CTO, архитектор и продакт-менеджер</title><meta name="description" content="Веду цифровой продукт от идеи и архитектуры до продакшена. 7 лет в iOS-разработке."><meta name="theme-color" content="#0E241C">
+<link rel="icon" href="./assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/Manrope-VF-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/CormorantGaramond-VF-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>(function(){ if(window.emailjs) emailjs.init("B0YH0Jy1nrL6hCrRr"); })();</script>
+</head><body id="top">
+<header class="top"><div class="wrap"><nav class="nav" aria-label="Основная навигация">
+ <a class="brand" href="#top">Михаил Москвичев</a>
+ <button id="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
+ <div id="menu" class="menu">
+  <a href="#about">Обо мне</a><a href="#portfolio">Проекты</a><a href="#skills">Навыки</a><a href="#softskills">Soft Skills</a><a href="#contact">Контакты</a>
+  <a class="mmlab-link" href="https://mm-lab-amber.vercel.app" target="_blank" rel="noopener"><img src="./assets/logos/mm-lab-mark-dark.svg" alt="" width="18" height="18">MM Lab</a>
+ </div></nav></div></header>
 <script>
-  document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-  
-    emailjs.sendForm('service_w9q1dwe', 'template_ys7wgvs', this)
-      .then(function() {
-        document.getElementById('successModal').style.display = 'flex';
-        document.getElementById('contactForm').reset();
-      }, function(error) {
-        alert('Failed to send message. Please try again.\n' + JSON.stringify(error));
-      });
-  });
-  
-  function closeModal() {
-    document.getElementById('successModal').style.display = 'none';
-  }
-  </script>
-</body>
-</html>
+ const toggle=document.getElementById("menu-toggle"),menu=document.getElementById("menu");
+ toggle.addEventListener("click",()=>{const o=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",o)});
+ menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
+</script>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <p class="eyebrow">CTO · архитектор · продакт-менеджер</p>
+  <h1>Михаил Москвичев. <em>CTO, архитектор</em> и продакт-менеджер цифровых продуктов</h1>
+  <p class="lead">Веду продукт от идеи до продакшена: продумываю архитектуру, пишу код, запускаю и выстраиваю процессы. 7 лет в iOS-разработке. Сейчас строю Cider Radar, Cirqle, Select Match и ReelUp.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="./Project-Portfolio-Collection.html">Смотреть проекты</a><a class="btn btn-ghost" href="https://t.me/mikhail_mos_27" target="_blank" rel="noopener">Написать в Telegram</a></div>
+ </div>
+ <div class="photo-frame"><img src="./photo1.jpg" alt="Михаил Москвичев" width="960" height="1280" fetchpriority="high"><p class="photo-cap"><b>7 лет</b> в iOS · 4 своих продукта</p></div>
+</div></section>
+</main>
+<section id="about" class="about"><div class="wrap">
+ <p class="eyebrow">Обо мне</p>
+ <div class="about-grid">
+  <div class="photo-frame"><img src="./photo2.jpg" alt="Михаил Москвичев за столом в кафе" width="4284" height="5712" loading="lazy"></div>
+  <div>
+   <h2 style="margin-bottom:32px">Веду цифровой продукт целиком: от идеи и архитектуры до запуска</h2>
+   <p>Меня зовут Михаил. Я CTO, архитектор проектов и продакт-менеджер. Начинал с iOS: 7 лет пишу на Swift, выпустил больше десяти приложений в App Store, от PDF-редакторов до трекеров и пультов для Smart TV.</p>
+   <p>Сейчас я веду продукты целиком. Формулирую, какую задачу решает продукт и для кого, проектирую архитектуру данных и сервисов, самые сложные части пишу сам и собираю команду, в том числе из ИИ-агентов для разработки, дизайна, аналитики и контента. После запуска отвечаю за эксплуатацию: деплой, мониторинг, расходы на инфраструктуру и ИИ.</p>
+   <p>Лучше всего у меня получается систематизировать и оптимизировать. Я раскладываю хаос на понятные модули, считаю, сколько стоит каждый запрос к базе или модели, и закладываю запасной сценарий на случай сбоя внешнего сервиса.</p>
+   <p>Программированию учился сам, сначала по курсам, потом на реальных задачах. Коллеги говорят, что я спокойный и держу слово. Вне работы: спорт, прогулки, видеоигры и сборка моделей кораблей и машин, хобби на терпение и точность.</p>
+   <div class="stats">
+    <div class="stat"><b>7</b><span>лет в iOS-разработке</span></div>
+    <div class="stat"><b>4</b><span>собственных продукта в продакшене и MVP</span></div>
+    <div class="stat"><b>10+</b><span>приложений в App Store</span></div>
+    <div class="stat"><b>~206 тыс.</b><span>строк кода в экосистеме Cider Radar</span></div>
+   </div>
+   <div class="roles">
+    <div class="role"><h3>CTO</h3><p>Выбираю стек, отвечаю за безопасность, релизы и стоимость инфраструктуры. Решаю, что строим сами, а что берём готовым.</p></div>
+    <div class="role"><h3>Архитектор</h3><p>Проектирую данные, сервисы и синхронизацию между платформами. Закладываю офлайн-режим, кэширование и защиту от сбоев внешних API и ИИ-моделей.</p></div>
+    <div class="role"><h3>Продакт-менеджер</h3><p>Формулирую ценность продукта, пользовательские сценарии и продуктовую лестницу, пишу PRD и разбиваю работу на эпики и задачи.</p></div>
+    <div class="role"><h3>iOS-разработчик</h3><p>Swift, UIKit, SwiftUI, Firebase, StoreKit, MapKit, PDFKit, VisionKit. От первой строки кода до публикации в App Store.</p></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+<section id="portfolio"><div class="wrap">
+ <div class="sec-head"><div><p class="eyebrow">Мои проекты</p><h2>Продукты, которые я веду сейчас</h2></div></div>
+ <article class="card flag" >
+ <div class="logo-box"><img src="./assets/logos/cider-radar.svg" alt="Логотип Cider Radar" width="180" height="180"></div>
+ <div style="display:grid;gap:16px;min-width:0">
+  <p class="eyebrow" style="margin:0">Флагманский продукт</p>
+  <h3>Cider Radar</h3>
+  <p class="meta">Основатель, CTO, архитектор экосистемы, ведущий iOS-разработчик, продакт-менеджер</p><p class="meta" style="color:var(--t2)">Международная платформа о сидре · iOS, Android, веб</p>
+  <p class="desc">Cider Radar соединяет любителей сидра с производителями. На одной карте собраны сидроварни, бары, магазины, фестивали и эксперты-гиды. Пользователь сканирует этикетку, ставит оценку, пишет отзыв и заказывает напитки напрямую у производителя. Платформа запущена в ноябре 2024 года, компания зарегистрирована в Словении, пользователи из 50+ стран.</p>
+  <div class="kpis"><div><b>5 900+</b><span>напитков в каталоге Drink Cellar</span></div><div><b>2 329</b><span>профилей производителей</span></div><div><b>2 400+</b><span>точек на карте</span></div><div><b>149</b><span>экспертных статей в Cider Radar Answers</span></div><div><b>~206 тыс.</b><span>строк кода, 1 256 коммитов</span></div></div>
+  <ul class="platforms"><li><b>iOS</b>приложение на Swift</li><li><b>Android</b>приложение на Kotlin</li><li><b>Веб-приложение</b>app.ciderradar.com, Flutter Web</li><li><b>Сайт и каталог</b>ciderradar.com, Next.js 16, SEO/GEO</li></ul>
+  <div class="cols"><div><ul class="done"><li>Спроектировал общую архитектуру данных и синхронизацию между iOS, Android и вебом на Firebase.</li><li>Сделал интерактивную карту, AI-сканирование этикеток и маршруты Trips с карточками для шаринга.</li><li>Запустил онлайн-магазин с прямым заказом у производителей: оплата через Stripe, проверка возраста 18+.</li></ul></div><div style="display:grid;gap:16px;align-content:start"><ul class="tags"><li>Swift</li><li>UIKit</li><li>SwiftUI</li><li>Kotlin</li><li>Flutter</li><li>Dart</li><li>Next.js</li><li>TypeScript</li><li>Python</li><li>Firebase</li><li>Stripe</li></ul><div class="links"><a href="https://ciderradar.com" target="_blank" rel="noopener">Сайт</a><a href="https://apps.apple.com/app/id6743755109" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.skibinskibin.ciderradar.android" target="_blank" rel="noopener">Google Play</a></div></div></div>
+ </div></article>
+ <div class="grid3"><article class="card" data-category="product web telegram" data-tech="python fastapi llm" data-name="Cirqle">
+ <div class="logo-box cirqle"><img src="./assets/logos/cirqle.svg" alt="Логотип Cirqle" width="110" height="34"></div><h3>Cirqle</h3><p class="meta">Основатель, CTO, архитектор, продакт-менеджер</p><p class="meta" style="color:var(--muted)">AI-сервис в Telegram · бот, Mini App, сайт</p>
+ <p class="desc">Cirqle помогает специалистам, предпринимателям и студентам понять, какие задачи дают им энергию, а какие ведут к выгоранию. Пользователь проходит текстовое или голосовое AI-интервью по авторской методике (4 роли × 12 архетипов) и получает персональный PDF-отчёт. Дальше работает с цифровым коучем по целям и смотрит граф своих контактов из Telegram.</p><ul class="done"><li>Спроектировал продуктовую лестницу: бесплатное интервью, платный отчёт, коуч из 8 шагов по циклу PDCA, граф контактов. Отдельная ветка для студентов.</li><li>Построил AI-слой с контролем качества вопросов и выводов и с управлением расходами на модели.</li><li>Заложил приватность по 152-ФЗ: голос распознаётся локально (faster-whisper) и не уходит во внешние API, чувствительные поля в базе зашифрованы, сервер в РФ.</li></ul><ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>python-telegram-bot</li><li>SQLAlchemy</li><li>faster-whisper</li><li>LLM API</li></ul><div class="links"><a href="https://cirqle.ru" target="_blank" rel="noopener">cirqle.ru</a><a href="https://t.me/Cirqle_Bot" target="_blank" rel="noopener">Бот в Telegram</a></div></article><article class="card" data-category="product web telegram" data-tech="react typescript firebase llm" data-name="Select Match">
+ <div class="logo-box"><div class="mono sm-temp" role="img" aria-label="Select Match, временный знак">SM</div></div><h3>Select Match</h3><p class="meta">CTO, архитектор, руководитель продукта</p><p class="meta" style="color:var(--muted)">Telegram Mini App и бот для делового нетворкинга</p>
+ <p class="desc">Select Match знакомит фаундеров и инвесторов в закрытом сообществе. Пользователь заполняет профиль и пишет, что ему сейчас нужно. ИИ структурирует анкету, подбирает собеседников, объясняет, чем они полезны друг другу, и присылает персональные дайджесты в Telegram. Контакт открывается только при взаимном интересе, поэтому сервис ведёт к разговорам и встречам, а не к пролистыванию карточек.</p><ul class="done"><li>Сделал ИИ-матчинг под контролем: ответы модели проверяются схемой (Zod), при сбое подставляется шаблон, дайджест стоит около $0.001 за сообщение.</li><li>Защитил онбординг от сбоев внешнего ИИ: профиль сохраняется всегда, а модерация уходит в фоновую очередь повторов.</li><li>Подключил автопроверку ссылок через Google Web Risk и подписки Basic, Pro и Premium с оплатой через Robokassa.</li></ul><ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Firebase Cloud Functions 2nd gen (13 функций)</li><li>Firestore</li><li>OpenRouter</li></ul><div class="links"><span class="pending">Ссылка появится после запуска бота</span></div></article><article class="card" data-category="product web telegram" data-tech="python fastapi react typescript docker llm" data-name="ReelUp">
+ <div class="logo-box reelup"><img src="./assets/logos/reelup.svg" alt="Логотип ReelUp" width="64" height="64"></div><h3>ReelUp</h3><p class="meta">CTO, архитектор, продакт-менеджер</p><p class="meta" style="color:var(--muted)">AI-монтаж вертикальных видео · Telegram-бот и Mini App</p>
+ <p class="desc">ReelUp монтирует разговорные ролики для Reels, Shorts и TikTok (1080×1920). Пользователь загружает от 1 до 20 исходников и перебивки. Сервис расшифровывает речь с пословными таймкодами, вырезает паузы, предлагает 3 варианта хука и собирает монтаж с зумами на склейках. Субтитры и заголовки настраиваются в Mini App, готовый ролик приходит в чат.</p><ul class="done"><li>Разложил продукт на PRD и эпики и вывел его в рабочий production-MVP за неделю.</li><li>Спроектировал модульный AI-слой: модели и провайдеры меняются в конфиге, пайплайн переписывать не нужно.</li><li>Обошёл лимит Telegram в 50 МБ через Local Telegram Bot API Server, сделал чанковую загрузку и асинхронную очередь рендера.</li></ul><ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>ARQ</li><li>FFmpeg</li></ul><div class="links"><span class="pending">Закрытый тест, ссылка позже</span></div></article></div>
+ <div class="center"><a class="btn btn-ghost" href="./Project-Portfolio-Collection.html">Смотреть все проекты →</a></div>
+</div></section>
+<section id="skills"><div class="wrap">
+ <p class="eyebrow">Технические навыки</p><h2 style="margin-bottom:48px">Стек: от Swift до бэкенда и ИИ</h2>
+ <div class="skills-grid">
+  <div><h3 class="sub serif">Разработка</h3><div class="bars"><div class="bar-row"><div><span>Swift</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div><div class="bar-row"><div><span>UIKit</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div><div class="bar-row"><div><span>Realm</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div><div class="bar-row"><div><span>MapKit</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>Firebase</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>SwiftUI</span><span>50%</span></div><div class="bar"><i style="width:50%"></i></div></div></div></div>
+  <div class="cloud"><h3 class="sub serif">Инструменты и технологии</h3>
+   <h4>CTO, бэкенд и ИИ</h4><ul class="tags new"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>React</li><li>TypeScript</li><li>Firebase</li><li>Flutter</li><li>AI/LLM</li><li>Docker</li></ul>
+   <h4>iOS</h4><ul class="tags"><li>Xcode</li><li>Git</li><li>CoreData</li><li>Swift</li><li>iOS</li><li>UIKit</li><li>JSON</li><li>UI</li><li>SnapKit</li><li>Anchorage</li><li>StoreKit</li><li>AVFoundation</li><li>AVAudioPlayer</li><li>StackOverflow</li><li>PDFKit</li><li>Localization</li><li>Instructions</li><li>Charts</li><li>Firebase</li><li>Amplitude</li><li>MVC</li><li>Networking/API</li><li>MapKit</li><li>Realm</li><li>CoreLocation</li><li>Apphud</li><li>GoogleAds</li><li>GoogleAnalytics</li><li>AppsFlyer</li><li>CocoaPods</li><li>ML</li><li>ARKit</li></ul></div>
+ </div>
+</div></section>
+<section id="softskills"><div class="wrap">
+ <p class="eyebrow">Soft Skills</p><h2 style="margin-bottom:48px">Как я работаю с людьми</h2>
+ <div class="soft bars"><div class="bar-row"><div><span>Коммуникация</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div><div class="bar-row"><div><span>Ответственность</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div><div class="bar-row"><div><span>Самоорганизация</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div><div class="bar-row"><div><span>Решение задач</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>Стрессоустойчивость</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div><div class="bar-row"><div><span>Лидерство</span><span>70%</span></div><div class="bar"><i style="width:70%"></i></div></div><div class="bar-row"><div><span>Критическое мышление</span><span>75%</span></div><div class="bar"><i style="width:75%"></i></div></div><div class="bar-row"><div><span>Гибкость</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div><div class="bar-row"><div><span>Презентации и переговоры</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div></div>
+</div></section>
+<section id="contact"><div class="wrap">
+ <p class="eyebrow">Связаться</p><h2>Обсудим ваш продукт</h2>
+ <p class="lead" style="margin-bottom:48px">Пишите, если нужно запустить продукт с нуля, привести в порядок архитектуру или посчитать проект.</p>
+ <div class="contact-grid">
+  <form id="contactForm">
+   <div><label for="name">Имя</label><input type="text" id="name" name="user_name" autocomplete="name" required></div>
+   <div><label for="email">Почта</label><input type="email" id="email" name="user_email" autocomplete="email" required></div>
+   <div><label for="message">Сообщение</label><textarea id="message" rows="4" name="message" required></textarea></div>
+   <button type="submit" class="btn btn-primary">Отправить</button>
+  </form>
+  <div>
+   <div class="clist">
+    <div class="citem"><div class="ic" aria-hidden="true">TG</div><div><h3>Telegram</h3><p><a href="https://t.me/mikhail_mos_27" target="_blank" rel="noopener">@mikhail_mos_27</a></p></div></div>
+    <div class="citem"><div class="ic" aria-hidden="true">@</div><div><h3>Почта</h3><p><a href="mailto:moskvichevm27@gmail.com">moskvichevm27@gmail.com</a></p></div></div>
+    <div class="citem"><div class="ic" aria-hidden="true">☎</div><div><h3>Телефон</h3><p><a href="tel:+79110257619">+7 911 025 76 19</a></p></div></div>
+    <div class="citem"><div class="ic" aria-hidden="true">◎</div><div><h3>Где работаю</h3><p>По всему миру, удалённо</p></div></div>
+   </div>
+   <div class="socials">
+    <a href="https://github.com/MichaelMoskvichev" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/mikhail-moskvichev-70016a353" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://t.me/mikhail_mos_27" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://wa.me/79110257619" target="_blank" rel="noopener">WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</div></section>
+<footer><div class="wrap"><p style="margin:0">© 2026 Михаил Москвичев</p>
+ <a href="https://mm-lab-amber.vercel.app" target="_blank" rel="noopener" class="mmlab-link"><img src="./assets/logos/mm-lab-mark-dark.svg" alt="" width="18" height="18">Оценить свой проект в MM Lab</a></div></footer>
+<div id="successModal" role="dialog" aria-modal="true" aria-labelledby="sm-title"><div>
+ <h3 id="sm-title">Сообщение отправлено</h3><p>Спасибо, что написали. Отвечу в ближайшее время.</p>
+ <button class="btn btn-primary" onclick="closeModal()">Закрыть</button></div></div>
+<script>
+ document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  emailjs.sendForm('service_w9q1dwe', 'template_ys7wgvs', this)
+   .then(function() {
+     document.getElementById('successModal').style.display = 'flex';
+     document.getElementById('contactForm').reset();
+   }, function(error) {
+     alert('Не удалось отправить сообщение. Попробуйте ещё раз.\n' + JSON.stringify(error));
+   });
+ });
+ function closeModal() { document.getElementById('successModal').style.display = 'none'; }
+</script>
+</body></html>

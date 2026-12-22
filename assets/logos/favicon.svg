@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MM Lab">
+  <title>MM Lab</title>
+  <rect width="64" height="64" rx="10" fill="#0E241C"/>
+  <path d="M14 28.5L14 12L32 26L50 12L50 28.5" fill="none" stroke="#D2B478" stroke-width="4.5" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="10"/>
+  <path d="M14 35.5L14 52L32 38L50 52L50 35.5" fill="none" stroke="#D2B478" stroke-width="4.5" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="10"/>
+  <circle cx="32" cy="32" r="2.2" fill="#F3EBDD"/>
+</svg>

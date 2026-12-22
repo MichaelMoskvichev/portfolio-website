@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 64" width="212" height="64" role="img" aria-label="MM Lab">
+  <title>MM Lab</title>
+  <g transform="translate(0,0)">
+    <path d="M12 28.5L12 9L32 25L52 9L52 28.5" fill="none" stroke="#D2B478" stroke-width="4" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="10"/>
+    <path d="M12 35.5L12 55L32 39L52 55L52 35.5" fill="none" stroke="#D2B478" stroke-width="4" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="10"/>
+    <circle cx="32" cy="32" r="1.5" fill="#F3EBDD"/>
+  </g>
+  <line x1="74" y1="12" x2="74" y2="52" stroke="#D2B478" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="90" y="38" fill="#F3EBDD" font-family="'Cormorant Garamond', Georgia, serif" font-size="34" font-weight="500" letter-spacing="0.01em">Lab</text>
+  <text x="91" y="53" fill="#A2B0A6" font-family="'Manrope', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.22em">MM LAB</text>
+</svg>
